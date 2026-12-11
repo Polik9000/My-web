@@ -1,0 +1,57 @@
+name: Deploy portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and prepare site
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.anchors = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if 'id' in a:
+                      assert a['id'] not in self.ids, f"Duplicate ID: {a['id']}"
+                      self.ids.add(a['id'])
+                  if tag == 'a' and a.get('href', '').startswith('#'):
+                      self.anchors.append(a['href'][1:])
+          p = Check()
+          p.feed(Path('index.html').read_text(encoding='utf-8'))
+          assert all(a in p.ids for a in p.anchors), 'Broken internal anchor'
+          assert 'main' in p.ids
+          print('HTML and internal navigation checks passed')
+          PY
+          mkdir -p _site
+          cp index.html _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
