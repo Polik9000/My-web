@@ -20,11 +20,22 @@ Položky doplněné nad rámec tohoto dokumentu (11. 12. 2026):
 - [Collatz conjecture](https://github.com/Polik9000/Collatz-conjecture) — veřejná dokumentace; výzkumný experiment, nikoli důkaz domněnky.
 - [Integer Complexity Lab](https://github.com/Polik9000/integer-complexity-lab) — veřejná dokumentace; výpočty, certifikáty a Lean 4.
 - Rozvoj automatizace komunikace a newsletteru festivalu — doplněno z informací od autora, bez interních čísel a infrastruktury.
-- 10 km 40:07 na Hornické desítce — údaj od autora, na stránce označen jako vlastní údaj, nikoli nezávisle ověřený výsledek.
 - LinkedIn — odkaz z dřívějšího CV, ne z původního podkladového Markdownu.
 
-Další zdroje odkazují přímo na projekty a výsledkové profily ze stránky. Ilustrace jsou schematické, nejsou to skutečné mapy, grafy výsledků ani screenshoty aplikací. Neuvádějí se soukromé kontaktní údaje, osobní či rodinné záznamy, interní repozitáře, neověřené výsledky ani tvrzení o průlomu v matematice.
+Další zdroje odkazují přímo na projekty a výsledkové profily ze stránky. Ilustrace jsou schematické, nejsou to skutečné mapy, grafy výsledků ani screenshoty aplikací. Neuvádějí se soukromé kontaktní údaje mimo výslovně schválený e-mail, osobní či rodinné záznamy, interní repozitáře, neověřené výsledky ani tvrzení o průlomu v matematice.
 
 ## Poznámky k designu
 
-Vizuální motiv orientační mapy, teplý papírový podklad, lesní zelená, rezavý akcent, serifové nadpisy a jednoduchá redakční kompozice. Rozhraní je responzivní, navigovatelné klávesnicí, s podporou omezeného pohybu. Projekty zůstávají čitelné i bez JavaScriptu.
+Tři přepínatelné návrhy nad stejným obsahem:
+
+- Studio (výchozí): světlý typografický design, modrá, velké jméno a redakční projektové řádky.
+- Signal: tmavé technické portfolio, limetkový akcent, projektová mřížka.
+- Atlas: papírová barevnost, serifová typografie, orientační motiv.
+
+Přímé odkazy mají parametr `?design=studio`, `?design=signal` nebo `?design=atlas`. Po výběru lze odstranit ostatní návrhy a přepínač. Rozhraní je responzivní, navigovatelné klávesnicí, s podporou omezeného pohybu. Projekty zůstávají čitelné i bez JavaScriptu.
+
+## Revize 11. 12. 2026
+
+- Přidán výslovně schválený veřejný e-mail tobiasotta@seznam.cz a vlastní doména https://nebepekloraj.eu/ dle autora.
+- Odstraněn Samet na GPB; nejasné hodnoty a formulace nahrazeny doloženými údaji nebo vypuštěny.
+- Hornická desítka 42:11 (2025) podle [výsledků](https://www.triatlony.com/index.php/bezecke-tabulky/zavody/46601-2025-11-01-hornicka-desitka/page/7). Novější osobní údaj nebyl v této revizi nezávisle potvrzen, proto se neuvádí jako ověřený osobní rekord.
