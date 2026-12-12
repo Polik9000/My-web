@@ -7,7 +7,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-variants = ("", "hrebeny/", "zapisnik/", "galerie/")
+variants = ("", "hrebeny/")
 stories = ("", "kudy-jsem-mel-bezet/", "ctu-ve-meste/", "nebe-peklo-raj/", "world-through-their-eyes/")
 errors = []
 
@@ -23,19 +23,19 @@ def visit(page, route, width, height=800):
     page.evaluate("document.fonts.ready")
 
 
-def check_layout(page, route, width):
+def check_layout(page, route, width, scripts=True):
     page.set_viewport_size(dict(width=width, height=800))
     page.evaluate("document.fonts.ready")
     # Let the responsive navigation settle after changing the media query.
-    if page.locator('.selector.enabled').count():
+    if scripts:
         page.wait_for_function("document.querySelector('.toggle').hidden === (innerWidth > 860)")
     overflow = page.evaluate("""() => {
-      const bad = Array.from(document.querySelectorAll('p,h1,h2,h3,.mast-in,.events,.selector-toggle,.legend,.math,.links,.mail,#menu,.plot,summary,.reel,.races a'))
+      const bad = Array.from(document.querySelectorAll('p,h1,h2,h3,.mast-in,.events,#choices,.math,.links,.mail,#menu,.plot,summary,.races a'))
         .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 2)
         .map(el => [el.className || el.localName, el.scrollWidth - el.clientWidth]);
       if(document.documentElement.scrollWidth>innerWidth) bad.push(['document',document.documentElement.scrollWidth-innerWidth]);
       const brand = document.querySelector('.brand').getBoundingClientRect();
-      const picker = document.querySelector('.selector-toggle').getBoundingClientRect();
+      const picker = document.querySelector('#choices').getBoundingClientRect();
       if (picker.width && brand.right > picker.left && picker.top < brand.bottom && picker.bottom > brand.top)
         bad.push(['switcher overlaps name', brand.right - picker.left]);
       return bad;
@@ -56,12 +56,11 @@ def check_axe(page, route, width):
 
 def exercise(page, route, index):
     visit(page, route, 390, 844)
-    page.locator(".selector-toggle").click()
+    assert page.locator("#choices a").all_text_contents() == ["A", "B"]
+    assert page.locator("#choices [aria-current]").inner_text() == "AB"[index]
     assert page.locator("#choices").is_visible()
     box = page.locator('#choices').bounding_box()
     assert box['x'] >= 0 and box['x']+box['width'] <= 390
-    page.keyboard.press('Escape')
-    assert page.locator("#choices").is_hidden()
     page.locator(".toggle").click()
     assert page.locator("#menu").is_visible()
     page.keyboard.press("Escape")
@@ -71,10 +70,8 @@ def exercise(page, route, index):
     assert page.url.endswith("#sport")
     assert page.locator("#menu").is_hidden()
     assert page.locator('.sport').bounding_box()['y'] < 100
-    if page.locator("#choices").is_hidden():
-        page.locator('.selector-toggle').click()
-    page.locator('#choices a').nth((index+1) % 4).click()
-    page.wait_for_url(base + variants[(index+1) % 4] + '#sport')
+    page.locator('#choices a').nth(1-index).click()
+    page.wait_for_url(base + variants[1-index] + '#sport')
     visit(page, route, 1280)
     for n, result in [(1, '0 kroků'), (2,'1 krok'), (6,'8 kroků'), (27,'111 kroků'),(9999,'91 kroků')]:
         page.fill('#seed',str(n))
@@ -88,49 +85,20 @@ def exercise(page, route, index):
         assert item.locator('..').get_attribute('open') is not None
         item.click()
     visit(page, route + stories[1], 390)
-    if page.locator("#choices").is_hidden():
-        page.locator('.selector-toggle').click()
-    page.locator("#choices a").nth((index+1) % 4).click()
-    page.wait_for_url(base + variants[(index+1) % 4] + stories[1])
+    page.locator("#choices a").nth(1-index).click()
+    page.wait_for_url(base + variants[1-index] + stories[1])
     page.locator('.next').click()
-    page.wait_for_url(base + variants[(index+1) % 4] + stories[2])
-    if route == "zapisnik/":
-        visit(page, route, 360)
-        assert page.locator(".print").is_visible()
-        assert page.locator(".fold").is_hidden()
-        assert page.locator(".paper:visible").count() == 4
-        page.locator(".paper.kudy").click()
-        page.wait_for_url(base + route + stories[1])
-    if route == "galerie/":
-        visit(page, route, 390, 844)
-        assert page.locator(".reel").is_hidden() and page.locator(".controls").is_hidden()
-        assert page.locator(".slide:visible .poster").count() == 4
-        # A poster and its caption must both open the same story, including
-        # those that would be hidden by the desktop slideshow.
-        for key, story in [("ctu", 2), ("kudy", 1), ("atlas", 4), ("nebe", 3)]:
-            target = ".legend" if story % 2 else ".art"
-            page.locator(f"#slide-{key} {target}").click()
-            page.wait_for_url(base + route + stories[story])
-            page.go_back()
-            assert page.locator(".slide:visible").count() == 4
-        page.set_viewport_size(dict(width=1280, height=800))
-        page.locator(".reel").wait_for()
-        assert page.locator(".slide:visible").count() == 1
-        page.locator('[data-step="-1"]').click()
-        assert page.locator('#slide-nebe').is_visible()
-        page.keyboard.press('ArrowRight')
-        assert page.locator('#slide-ctu').is_visible()
-        page.locator('.reel button').nth(1).click()
-        page.locator('.slide:visible .btn').click()
-        page.wait_for_url(base + route + stories[1])
-        page.go_back()
-        assert page.locator('#slide-kudy').is_visible()
-        page.set_viewport_size(dict(width=860, height=820))
-        page.locator(".reel").wait_for(state="hidden")
-        assert page.locator(".slide:visible").count() == 4
-        page.set_viewport_size(dict(width=861, height=820))
-        page.locator(".reel").wait_for()
-        assert page.locator('#slide-kudy').is_visible()
+    page.wait_for_url(base + variants[1-index] + stories[2])
+    visit(page, route, 360)
+    for project in stories[1:]:
+        assert page.locator(f'main a[href="{project}"]').first.is_visible()
+    if not route:
+        # Keep the portrait alongside the name on a phone.
+        portrait = page.locator('.portrait').bounding_box()
+        title = page.locator('.hello h1').bounding_box()
+        assert portrait['x'] >= title['x'] + title['width'] - 1
+        assert portrait['y'] < title['y'] + title['height']
+        assert page.locator('.work .art').first.bounding_box()['y'] < 680
 
 
 if __name__ == '__main__':
@@ -148,7 +116,7 @@ if __name__ == '__main__':
             for case in stories:
                 path = variant + case
                 visit(page, path, 1440)
-                for w in [1440,1280,1151,1024,900,861,860,768,701,700,680,601,600,430,390,360,320]:
+                for w in [1440,1280,1200,1199,1024,900,861,860,768,681,680,601,600,430,390,360,320]:
                     check_layout(page, path, w)
                     if os.getenv('AXE_JS') and w in [1440,390]:
                         check_axe(page, path, w)
@@ -162,7 +130,7 @@ if __name__ == '__main__':
             for path in stories[1:]:
                 assert any(a.is_visible() for a in page.locator(f'a[href="{path}"]').all())
             assert page.locator('#menu').is_visible()
-            check_layout(page, variant, 360)
+            check_layout(page, variant, 360, scripts=False)
         print("No-script tests done",flush=True)
         browser.close()
     server.shutdown()

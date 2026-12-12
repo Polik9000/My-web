@@ -65,7 +65,11 @@ for path in ROOT.rglob('*.html'):
     assert image.startswith('https://') and (ROOT / 'assets/img' / image.rsplit('/',1)[1]).is_file(), image
     pages[path] = check
 
-assert len(pages) == 20
+expected = {'index.html','kudy-jsem-mel-bezet/index.html','ctu-ve-meste/index.html',
+            'nebe-peklo-raj/index.html','world-through-their-eyes/index.html'}
+assert {p.relative_to(ROOT).as_posix() for p in pages} == expected | {'hrebeny/' + p for p in expected}
+assert {p.name for p in (ROOT / 'assets').glob('*.css')} == {'podpis.css', 'hrebeny.css'}
+assert len(list((ROOT / 'assets/img').glob('*-share.jpg'))) == 6
 for path, page in pages.items():
     for ref in page.references:
         url = urlparse(ref)

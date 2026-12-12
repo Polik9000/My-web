@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs'
 import { themes, projects, github, linkedIn } from './src/content.mjs'
-import { selector, nav, footer } from './src/ui.mjs'
+import { nav, footer } from './src/ui.mjs'
 import { study } from './src/study.mjs'
 import { layouts } from './src/layouts.mjs'
 
@@ -20,7 +20,7 @@ function image(base, name, alt, cls = '', high = false) {
   return `<img src="${base}assets/img/${file}" alt="${alt}" width="${w}" height="${h}" class="${cls}" ${high?'fetchpriority="high"':'loading="lazy"'} decoding="async">`
 }
 
-const weight = {manrope:'200 800','bricolage-grotesque':'200 800','space-grotesk':'300 700','dm-sans':'100 1000',caveat:'600','barlow-condensed':'800'}
+const weight = {manrope:'200 800','dm-sans':'100 1000','barlow-condensed':'800'}
 function faces(name) {
   return ['latin','latin-ext'].map(lang =>
     `@font-face{font-family:"${name}";font-weight:${weight[name]};font-display:swap;src:url("fonts/${name}-${lang}.woff2") format("woff2");${lang==='latin-ext'?'unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+20C6-20FF,U+2113,U+2C60-2C7F,U+A720-A7FF;':''}}`).join('\n')
@@ -67,7 +67,6 @@ function page(theme,key='') {
   ${nav(ctx)}
   <main id="main">${key?study(ctx):layouts[theme.id](ctx)}</main>
   ${footer(ctx)}
-  ${selector(theme,path,base)}
 </body></html>`
   mkdirSync(new URL(dir,dist),{recursive:true})
   emit(dir+'index.html',html)

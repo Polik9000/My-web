@@ -5,10 +5,8 @@ export const athletics = 'https://online.atletika.cz/vysledky-atleta/2026/100001
 export const oris = 'https://oris.ceskyorientak.cz/Osoba?id=45118'
 
 export const themes = [
-  { id: 'podpis', dir: '', label: 'Podpis', color: '#ffffff', fonts: ['manrope', 'caveat'] },
+  { id: 'podpis', dir: '', label: 'Podpis', color: '#ffffff', fonts: ['manrope'] },
   { id: 'hrebeny', dir: 'hrebeny/', label: 'Hřebeny', color: '#112521', fonts: ['dm-sans', 'barlow-condensed'] },
-  { id: 'zapisnik', dir: 'zapisnik/', label: 'Zápisník', color: '#f1f3ff', fonts: ['bricolage-grotesque', 'caveat', 'dm-sans'] },
-  { id: 'galerie', dir: 'galerie/', label: 'Galerie', color: '#161519', fonts: ['space-grotesk', 'dm-sans'] },
 ]
 
 export const projects = {

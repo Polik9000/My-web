@@ -29,11 +29,11 @@ Další podklady poskytly [rozvrh pro Garmin](https://github.com/Polik9000/sol-g
 
 ## Fotografie a grafika
 
-- [Portrét](https://github.com/ctu-ve-meste/web/blob/fcfdf0c/src/content/dobrovolnici/foto/tobias.jpg) a [tým v Kapitole](https://github.com/ctu-ve-meste/web/blob/fcfdf0c/src/assets/fotky/tym/kapitola-schuzka.jpg) z veřejného medailonku festivalu. V návrhu A má portrét ručně vedenou ořezovou cestu v SVG.
+- [Portrét](https://github.com/ctu-ve-meste/web/blob/fcfdf0c/src/content/dobrovolnici/foto/tobias.jpg) a [tým v Kapitole](https://github.com/ctu-ve-meste/web/blob/fcfdf0c/src/assets/fotky/tym/kapitola-schuzka.jpg) z veřejného medailonku festivalu. V návrhu A se původní portrét zobrazuje černobíle pomocí CSS.
 - [Čtu ve městě, materiály pro média](https://www.ctuvemeste.cz/pro-media/). Večerní náměstí Svobody fotografoval Jiří Bartek, 2026. Logo pochází z oficiálního balíčku. Oba snímky telefonu pocházejí ze [stránky aplikace](https://www.ctuvemeste.cz/aplikace/).
 - [Ranní Beskydy](https://commons.wikimedia.org/wiki/File:Rann%C3%AD_Beskydy.jpg), Rostislav Souček, 2023, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Obě zmenšené verze, jejich ořez i ztmavení pro web a náhled zůstávají pod touto licencí.
 - Grafy terénu a ztrát jsou české snímky přímo z Microsoft Store. Obrázek mapy a buzoly je samostatná ilustrace vytvořená pomocí AI. Neslouží k navigaci. Logo běžecké aplikace je z jejího veřejného repozitáře.
 - Značka Nebe Peklo Ráj z [oficiálního webu](https://nebepekloraj.eu/assets/logo/prstenec.svg), křivky trasy a výškového profilu z jeho zveřejněného SVG, upravené pro zobrazení na modrém podkladu.
 - Snímky [atlasu](https://github.com/Polik9000/World-through-their-eyes/tree/main/docs/screenshots) a [Agent Command Desk](https://github.com/Polik9000/agent-command-desk/tree/main/docs/screenshots) pocházejí z dokumentace autora.
-- Písma Manrope, DM Sans, Barlow Condensed, Bricolage Grotesque, Caveat a Space Grotesk z [Fontsource](https://fontsource.org/), licence u jednotlivých souborů.
+- Písma Manrope, DM Sans a Barlow Condensed z [Fontsource](https://fontsource.org/), licence u jednotlivých souborů.
 - [Marek Vlček](https://marekvlcek.cz/) posloužil jako příklad osobního webu, kde se návštěvník již v úvodu setká s autorem i jeho konkrétní prací.

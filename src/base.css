@@ -30,7 +30,6 @@ p {color:var(--muted); text-wrap:pretty}
 .wrap {width:min(calc(100% - var(--pad) * 2),var(--max)); margin-inline:auto}
 .block {padding-block:var(--gap)}
 .icon {display:inline-block; flex:none; width:1.18em; height:1.18em; vertical-align:middle}
-.hand {font-family:caveat,cursive; font-weight:600; line-height:1.1}
 .links,.text-link,.btn,.contact-nav,.back,.brand,.round,.toggle,.mail {display:inline-flex; align-items:center; justify-content:center; gap:.6em}
 .btn,.text-link,.contact-nav,.back,.toggle {font-size:1rem; font-weight:700; line-height:1.25; min-height:44px}
 .btn,.contact-nav {background:var(--accent); color:var(--btn-ink); border-radius:50px; padding:16px 25px; gap:15px; transition:transform .2s,box-shadow .2s}
@@ -54,17 +53,6 @@ a:hover>.text-link .icon,.text-link:hover .icon,.next:hover .icon {transform:tra
 .toggle {gap:10px}
 .toggle .icon {width:23px; height:23px}
 .toggle[aria-expanded=true] .icon:first-of-type,.toggle[aria-expanded=false] .icon:last-child {display:none}
-.selector {display:flex; position:fixed; bottom:max(14px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:20; color:white; background:#1b1c21; border:1px solid #ffffff36; padding:5px; box-shadow:0 3px 20px #11122830,0 1px 5px #11122810; border-radius:32px; font:600 14px/1 system-ui,sans-serif}
-.selector a,.selector button,#choices {display:flex; align-items:center; justify-content:center}
-.selector a,.selector button {width:39px; height:39px; border-radius:50%}
-.selector button {color:#ebecf4}
-.selector .icon {width:20px; height:20px}
-#choices {gap:2px}
-.selector a:hover,.selector button:hover {background:#ffffff24}
-.selector a[aria-current] {background:white; color:#16171d}
-.selector span {margin:0 11px 0 0; font-size:13px}
-.selector :focus-visible {outline-color:#80c0ff; outline-offset:2px}
-.selector:where(:has(#choices[hidden])) {left:auto; right:14px; transform:none}
 /* Artwork frames use the real project assets and device screens. */
 .art {position:relative; isolation:isolate; overflow:hidden; border-radius:var(--radius); aspect-ratio:1.62}
 .art img,.art .phones {position:absolute}
@@ -85,10 +73,10 @@ a:hover>.text-link .icon,.text-link:hover .icon,.next:hover .icon {transform:tra
 .line-map {width:78%; top:10%; left:5%}
 .art-atlas {background:#fdb369}
 .atlas-shot {width:89%; left:6%; top:11%; transform:rotate(-4deg)}
-.work-bottom,.section-title,.gallery-title {display:flex; justify-content:space-between; align-items:center; gap:15px}
+.work-bottom,.section-title {display:flex; justify-content:space-between; align-items:center; gap:15px}
 .work-bottom {padding-top:20px}
 .work-bottom span {display:block; color:var(--muted); margin-top:5px; font-size:.95rem}
-.work:hover .round,.controls .round:hover {background:var(--accent); color:var(--btn-ink); transform:rotate(-25deg)}
+.work:hover .round {background:var(--accent); color:var(--btn-ink); transform:rotate(-25deg)}
 .art>img,.art .phones {transition:scale .45s cubic-bezier(.15,.55,.3,1)}
 a:hover .art>img,a:hover .art .phones {scale:1.045}
 .kind,.when,.place {font-size:.9rem; font-weight:700; color:var(--accent)}
@@ -233,41 +221,34 @@ footer {padding:var(--gap) 0 96px; background:var(--soft)}
   *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
 }
 @media print {
-  .mast,.selector,.plot form,.reel,.controls,.credits,.skip {display:none!important}
+  .mast,.selector,.plot form,.credits,.skip {display:none!important}
   body {--ink:black; --muted:#222; --bg:white; --gap:24px; color:black!important; background:white!important}
   figure,article,.art {break-inside:avoid}
 }
-/* The temporary comparison controls sit in the outer margin on wide screens. */
+/* Two temporary links. Keep them outside the reading area. */
+.selector {
+  position:fixed; z-index:20; bottom:max(14px,env(safe-area-inset-bottom)); right:14px;
+  display:flex; gap:2px; padding:3px; border:1px solid var(--line); border-radius:30px;
+  background:var(--bg); color:var(--ink); font:700 14px/1 var(--font); box-shadow:0 2px 14px #131c2b14;
+}
+.selector a {display:grid; place-items:center; width:40px; height:40px; border-radius:50%}
+.selector a:hover {background:var(--soft)}
+.selector a[aria-current] {background:var(--ink); color:var(--bg)}
+.selector a:focus-visible {outline-offset:1px}
 @media(min-width:1200px) {
-  .selector {left:auto; right:12px; top:50%; bottom:auto; transform:translateY(-50%); flex-direction:column; padding:4px}
-  .selector:where(:has(#choices[hidden])) {transform:translateY(-50%); right:12px}
-  #choices {flex-direction:column}
-  #choices span {font-size:0; margin:0}
-  .selector a,.selector button {width:36px; height:36px}
+  .selector {right:10px; top:50%; bottom:auto; transform:translateY(-50%); flex-direction:column}
 }
 @media(min-width:1200px) and (max-width:1360px) {
   :root {--pad:6.1vw}
   .selector {right:7px}
 }
-@media(max-width:600px) {
-  .selector {bottom:max(9px,env(safe-area-inset-bottom))}
-  .selector a,.selector button {width:39px; height:39px}
-  .selector:where(:has(#choices[hidden])) {bottom:10px; right:10px}
-  .selector:where(:has(#choices[hidden])) button {width:32px; height:32px}
-}
 @media(max-width:860px) {
   .toggle span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
   .toggle {width:44px; justify-content:flex-end}
-  .selector.enabled:not(.floating) {position:absolute; right:calc(var(--pad) + 52px); top:17px; left:auto; bottom:auto; transform:none; padding:0; background:var(--bg); color:var(--ink); box-shadow:none; border:1px solid var(--line)}
-  .selector.enabled:not(.floating) .selector-toggle {display:flex; width:auto; padding-inline:12px; height:38px; border-radius:22px; color:inherit; gap:7px; font-size:13px}
-  .selector.enabled:not(.floating) .selector-toggle::after {content:"Návrh " attr(data-letter)}
-  .selector.enabled:not(.floating) .selector-toggle .icon {width:17px; height:17px}
-  .selector.enabled:not(.floating) #choices {position:absolute; top:48px; right:-42px; color:white; background:#1b1c21; padding:6px 6px 6px 20px; border-radius:32px; box-shadow:0 6px 24px #12121f4a}
-  .selector.enabled:not(.floating) :focus-visible {outline-color:var(--accent)}
-  .selector.enabled:not(.floating) #choices :focus-visible {outline-color:#80c0ff}
-  .galerie .selector.enabled:not(.floating) {top:22px; background:#292730}
+  .selector {position:static; margin-left:auto; margin-right:6px; padding:2px; box-shadow:none}
+  .selector a {width:38px; height:38px}
 }
-@media(max-width:365px) {
-  .selector.enabled:not(.floating) .selector-toggle::after {content:attr(data-letter)}
-  .selector.enabled:not(.floating) {right:calc(var(--pad) + 45px)}
+@media(max-width:360px) {
+  .selector {margin-right:0}
+  .selector a {width:35px}
 }

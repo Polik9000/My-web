@@ -28,48 +28,6 @@ get('.mast').addEventListener('focusout', event => {
 })
 
 const choices = get('#choices')
-const fold = get('.selector-toggle')
-fold.hidden = false
-const picker = get('.selector')
-const selected = get('[aria-current]', choices).textContent
-fold.dataset.letter = selected
-picker.classList.add('enabled')
-function setFolded(closed) {
-  choices.hidden = closed
-  fold.setAttribute('aria-expanded', String(!closed))
-  fold.setAttribute('aria-label', (closed ? 'Rozbalit' : 'Sbalit') + ' přepínač návrhů, návrh ' + selected)
-}
-const compact = matchMedia('(max-width: 1199px)')
-let pastIntro
-function updateFold() {
-  const away = window.scrollY > 80
-  if (away === pastIntro) return
-  pastIntro = away
-  picker.classList.toggle('floating', away)
-  if (compact.matches && !choices.contains(document.activeElement)) setFolded(mobile.matches || away)
-}
-function resizePicker() {
-  setFolded(mobile.matches || (compact.matches && window.scrollY > 80))
-}
-fold.addEventListener('click', () => {
-  if (mobile.matches) setMenu(false)
-  setFolded(!choices.hidden)
-})
-document.addEventListener('click', event => {
-  if (mobile.matches && !picker.contains(event.target)) setFolded(true)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !choices.hidden && picker.contains(document.activeElement)) {
-    setFolded(true)
-    fold.focus()
-  }
-})
-window.addEventListener('scroll', updateFold, {passive:true})
-compact.addEventListener('change', resizePicker)
-mobile.addEventListener('change', resizePicker)
-updateFold()
-resizePicker()
-
 function carrySection() {
   const section = document.getElementById(location.hash.slice(1))
   choices.querySelectorAll('a').forEach(a => {
@@ -78,58 +36,6 @@ function carrySection() {
 }
 carrySection()
 window.addEventListener('hashchange', carrySection)
-
-const reel = get('.reel')
-if (reel) {
-  const posters = [...document.querySelectorAll('.slide')]
-  const thumbs = [...reel.querySelectorAll('button')]
-  const controls = get('.controls')
-  const gallery = get('.gallery')
-  const slides = get('.slides')
-  let current = history.state?.project || 0
-  function select(index) {
-    current = (index + posters.length) % posters.length
-    posters.forEach((card, i) => {
-      card.hidden = !mobile.matches && i !== current
-      thumbs[i].setAttribute('aria-pressed', String(i === current))
-    })
-  }
-  function adaptGallery() {
-    // Narrow screens show every link in reading order. Keep the desktop
-    // selection when the reader rotates a tablet or returns to the page.
-    const active = posters.findIndex(card => card.contains(document.activeElement))
-    if (active >= 0) current = active
-    controls.hidden = reel.hidden = mobile.matches
-    slides.setAttribute('aria-live', mobile.matches ? 'off' : 'polite')
-    select(current)
-  }
-  function showProject(index) {
-    select(index)
-    history.replaceState({ ...history.state, project:current }, '')
-  }
-  adaptGallery()
-  mobile.addEventListener('change', adaptGallery)
-  for (const button of controls.children) {
-    button.addEventListener('click', () => showProject(current + Number(button.dataset.step)))
-  }
-  thumbs.forEach((button, i) => button.addEventListener('click', () => showProject(i)))
-  gallery.addEventListener('keydown', event => {
-    if (mobile.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
-    event.preventDefault()
-    showProject(current + (event.key === 'ArrowLeft' ? -1 : 1))
-    if (reel.contains(event.target)) thumbs[current].focus()
-    if (slides.contains(event.target)) get('.poster', posters[current]).focus()
-  })
-  let touch
-  slides.addEventListener('touchstart', event => { touch = !mobile.matches && event.touches.length === 1 ? event.touches[0] : null }, {passive:true})
-  slides.addEventListener('touchend', event => {
-    if (!touch || event.touches.length) return
-    const dx = event.changedTouches[0].clientX - touch.clientX
-    const dy = event.changedTouches[0].clientY - touch.clientY
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) showProject(current - Math.sign(dx))
-    touch = null
-  }, {passive:true})
-}
 
 const form = get('#sequence')
 if (form) {
@@ -164,20 +70,4 @@ if (form) {
   run()
   form.hidden = detail.hidden = false
   chart.removeAttribute('hidden')
-}
-
-// The persistent gallery navigation follows the reader through the page.
-if (reel && 'IntersectionObserver' in window) {
-  const sections = [...document.querySelectorAll('main > section, footer')]
-  const nav = [...menu.querySelectorAll('a')]
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      nav.forEach(a => {
-        if (a.hash.slice(1) === entry.target.id) a.setAttribute('aria-current','location')
-        else a.removeAttribute('aria-current')
-      })
-    }
-  }, {rootMargin:'-25% 0px -65% 0px'})
-  sections.forEach(section => observer.observe(section))
 }

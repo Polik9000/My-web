@@ -1,13 +1,11 @@
 # Tobiáš Otta
 
-České osobní portfolio. Na GitHub Pages běží čtyři samostatné návrhy. Výchozí je zatím Podpis. Každý obsahuje úvodní stránku a čtyři případové studie. Základ obsahu a odkazy jsou ve statickém HTML.
+České osobní portfolio. Na GitHub Pages jsou dva návrhy. Výchozí je zatím Podpis. Každý obsahuje úvodní stránku a čtyři případové studie. Na mobilu se mezi návrhy přepíná přímo v záhlaví. Obě verze i jejich odkazy fungují bez JavaScriptu.
 
 | Návrh | Adresa na Pages | Vizuální princip |
 | --- | --- | --- |
-| A · Podpis | [Úvod](https://polik9000.github.io/My-web/) | Osobní úvod, modrá kresba, portrét a ukázky práce. |
+| A · Podpis | [Úvod](https://polik9000.github.io/My-web/) | Modrý podpis, černobílý portrét v knihkupectví a barevné ukázky práce. |
 | B · Hřebeny | [Úvod](https://polik9000.github.io/My-web/hrebeny/) | Výhled z Lysé hory v úvodu i pod sportovními výsledky. Zlaté odkazy na tmavém pozadí. |
-| C · Zápisník | [Úvod](https://polik9000.github.io/My-web/zapisnik/) | Na telefonu stojí portrét vedle nadpisu. Po ukázce běžecké aplikace následuje krátký seznam dalších projektů. |
-| D · Galerie | [Úvod](https://polik9000.github.io/My-web/galerie/) | Velké plakáty pod sebou na telefonu a tabletu. Na počítači zůstává profil po straně a galerie s náhledy. |
 
 ## Spuštění
 
@@ -26,7 +24,7 @@ Otevři [místní web](http://127.0.0.1:8000/). Po každé změně spusť sestav
 - `src/content.mjs` obsahuje projekty, odkazy, zkušenosti a sportovní výsledky.
 - `src/layouts.mjs` tvoří individuální sestavy úvodních stránek. `src/ui.mjs` obsahuje společné části a `src/study.mjs` detail projektu.
 - `src/base.css` definuje společné prvky. Každý směr má vlastní soubor CSS, písmo, paletu a kompozici. Při načtení se stahuje jen jeden sestavený styl.
-- `assets/app.js` přidává mobilní menu, přepínač variant, ovládání Galerie a experiment s běžnou Collatzovou posloupností. Pro vstupy od 1 do 9 999 počítá až po první jedničku.
+- `assets/app.js` přidává mobilní menu, zachování odkazu na sekci při přepnutí návrhu a experiment s běžnou Collatzovou posloupností. Pro vstupy od 1 do 9 999 počítá až po první jedničku.
 - `assets/img` obsahuje podklady a náhledy pro sdílení. `assets/fonts` obsahuje sady Latin a Latin Extended i originální licence.
 - [Zdroje a autorství](ZDROJE.md) uvádí původ údajů i obrazových materiálů.
 
@@ -42,7 +40,7 @@ python3 -m playwright install chromium
 python3 tests/browser.py
 ```
 
-Testy ověřují všechny stránky od 320 po 1 440 px, navigaci mezi návrhy a studiemi, mobilní menu, klávesnici, detailní výpočty a dostupnost projektů bez skriptů. V Galerii kontrolují i přechod mezi seznamem a přepínáním projektů při změně šířky přes 860 px. Aktualizaci osmi náhledů pro sdílení spustíš příkazem `python3 tests/previews.py`. Poté zopakuj sestavení.
+Testy ověřují všech deset stránek od 320 po 1 440 px, navigaci mezi návrhy a studiemi, mobilní menu, klávesnici, výpočty a dostupnost projektů bez skriptů. Aktualizaci šesti náhledů pro sdílení spustíš příkazem `python3 tests/previews.py`. Poté zopakuj sestavení.
 
 ## GitHub Pages a vlastní doména
 

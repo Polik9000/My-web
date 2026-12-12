@@ -9,22 +9,20 @@ const paths = {
   plus: '<path d="M4 12h16M12 4v16"/>',
   menu: '<path d="M2 8h20M2 16h20"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  mail: '<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>',
   pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
-  layers: '<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
 }
 export const icon = key => `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`
 export const link = (href, label, name = 'out', style = 'text-link') =>
   `<a class="${style}" href="${href}">${label}${icon(name)}</a>`
 
-export function selector(t, path, base) {
-  return `<nav class="selector" aria-label="Přepnout návrh webu">
-    <button class="selector-toggle" aria-label="Sbalit přepínač návrhů" aria-controls="choices" aria-expanded="true" hidden>${icon('layers')}</button>
-    <div id="choices"><span>Návrh</span>${themes.map((other, i) => {
-      const letter = 'ABCD'[i]
-      return `<a href="${base}${other.dir}${path}" ${t === other ? 'aria-current="page"' : ''}
+function selector({theme, key, base}) {
+  const path = key ? projects[key].slug+'/' : ''
+  return `<nav id="choices" class="selector" aria-label="Přepnout návrh webu">
+    ${themes.map((other, i) => {
+      const letter = 'AB'[i]
+      return `<a href="${base}${other.dir}${path}" ${theme === other ? 'aria-current="page"' : ''}
         aria-label="${letter} · ${other.label}" title="${other.label}">${letter}</a>`
-    }).join('')}</div>
+    }).join('')}
   </nav>`
 }
 
@@ -33,23 +31,20 @@ const marks = {
     <path d="M4 14Q20 5 43 5M27 8Q16 23 14 39M25 29C38 13 35 40 26 34C17 28 44 14 57 16Q70 19 48 27Q37 31 39 36Q43 40 65 29"/>
   </svg>`,
   hrebeny: `<svg class="summit" aria-hidden="true" viewBox="0 0 54 34" fill="currentColor"><path d="M1 31 22 2h7L8 31Zm12 0L32 5l20 26h-9L32 16 21 31Zm13 0 6-9 6 9Z"/></svg>`,
-  zapisnik: `<svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M3 20h34M8 8l24 24M8 32 32 8" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>`,
-  galerie: '',
 }
 export function nav(ctx) {
-  const { theme, home, key, img } = ctx
-  const trail = theme.id === 'hrebeny', book = theme.id === 'zapisnik', gallery = theme.id === 'galerie'
+  const { theme, home, key } = ctx
+  const trail = theme.id === 'hrebeny'
   const items = [['projekty', 'Projekty'], ['o-mne', 'O mně'], ['zkusenosti', 'Zkušenosti'], ['sport','Sport'], ['experimenty','Experimenty']]
-  const order = gallery ? [0,4,1,2,3] : book ? [0,4,1,3,2] : trail ? [0,3,1,2,4] : [0,1,2,3,4]
+  const order = trail ? [0,3,1,2,4] : [0,1,2,3,4]
   return `<header class="mast"><div class="wrap mast-in">
-    <a class="brand" href="${key ? home : '#top'}" aria-label="Tobiáš Otta – úvod">${marks[theme.id]}${gallery ? img('tobias','', 'avatar',true) : ''}<span>Tobiáš Otta</span></a>
-    ${gallery ? `<p class="rail-intro">Studuju ve Frýdku-Místku. <a href="${home}#sport">Běhám s mapou</a>, pomáhám pořádat <a href="${home}${projects.ctu.slug}/">Čtu ve městě</a> a vyvíjím aplikace.</p>` : ''}
+    <a class="brand" href="${key ? home : '#top'}" aria-label="Tobiáš Otta – úvod">${marks[theme.id]}<span>Tobiáš Otta</span></a>
+    ${selector(ctx)}
     <button class="toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span>Menu</span>${icon('menu')}${icon('close')}</button>
     <nav id="menu" aria-label="Hlavní navigace">
       ${order.map(i=>`<a href="${home}#${items[i][0]}">${items[i][1]}</a>`).join('')}
-      ${link('#kontakt',trail ? 'Kontakt' : 'Napsat mi',gallery || book ? 'mail' : 'out','contact-nav')}
+      ${link('#kontakt',trail ? 'Kontakt' : 'Napsat mi','out','contact-nav')}
     </nav>
-    ${gallery ? `<div class="rail-links">${link(github,'GitHub')}${link(linkedIn,'LinkedIn')}</div>` : ''}
   </div></header>`
 }
 
@@ -65,16 +60,16 @@ export function cover(ctx, key, high = false) {
   return `<div class="art art-${key}" aria-hidden="true">${contents[key]()}</div>`
 }
 
-export function workLink(ctx,key, extra = '') {
+export function workLink(ctx,key) {
   const p = projects[key]
-  return `<a class="work ${key} ${extra}" href="${ctx.home}${p.slug}/">
+  return `<a class="work ${key}" href="${ctx.home}${p.slug}/">
     ${cover(ctx,key)}
     <div class="work-bottom"><div><h3>${p.title}</h3><span>${p.kind}</span></div><i class="round">${icon('arrow')}</i></div>
   </a>`
 }
 export function bio(ctx) {
   const { img, theme } = ctx
-  const a = ['podpis','zapisnik'].includes(theme.id)
+  const a = theme.id === 'podpis'
   return `<section class="about block wrap" id="o-mne">
     <figure>${a ? img('kapitola','Tým dobrovolníků Čtu ve městě v knihkupectví Kapitola.') : img('tobias','Tobiáš Otta před regálem s knihami.')}
     <figcaption>${a ? 'Tým Čtu ve městě v knihkupectví Kapitola' : 'Tobiáš Otta · Čtu ve městě'}</figcaption></figure>
@@ -103,7 +98,7 @@ export function sport(ctx) {
     </div></section>`
 }
 
-export function experiments(ctx, showAtlas = true) {
+export function experiments(ctx) {
   const {img,home} = ctx
   return `<section class="experiments block wrap" id="experimenty"><h2>Experimenty</h2>
     <div class="math">
@@ -118,8 +113,8 @@ export function experiments(ctx, showAtlas = true) {
         <details class="sequence-detail" hidden><summary>Zobrazit posloupnost</summary><p></p></details>
       </div>
     </div>
-    ${showAtlas ? `<a class="atlas-preview" href="${home}${projects.atlas.slug}/">${img('atlas','','')}
-    <div><h3>${projects.atlas.title}</h3><p>${projects.atlas.short}</p><span class="text-link">Jak atlas vzniká ${icon('arrow')}</span></div></a>` : ''}
+    <a class="atlas-preview" href="${home}${projects.atlas.slug}/">${img('atlas','','')}
+    <div><h3>${projects.atlas.title}</h3><p>${projects.atlas.short}</p><span class="text-link">Jak atlas vzniká ${icon('arrow')}</span></div></a>
     <div class="other"><h3>Další projekty</h3><div>${smaller.map(([title,body,url,image])=>`<details><summary>${title}${icon('plus')}</summary><p>${body}</p>${image?img(image,'Rozhraní Agent Command Desk s náhledem změn.'):''}${link(github+'/'+url, 'Projekt na GitHubu')}</details>`).join('')}</div></div>
     </section>`
 }
@@ -127,7 +122,7 @@ export function experiments(ctx, showAtlas = true) {
 export function footer(ctx) {
   const {theme} = ctx
   return `<footer id="kontakt"><div class="wrap">
-    <div class="talk"><h2>${theme.id==='zapisnik'?'Napište mi!':'Napište mi'}</h2>
+    <div class="talk"><h2>Napište mi</h2>
       <p>Máte nápad na spolupráci nebo jste zkusili některou z aplikací? Rád si přečtu, co vás napadlo.</p>
       ${link('mailto:'+email,email,'out','mail')}
     </div>
