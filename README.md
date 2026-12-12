@@ -5,9 +5,9 @@
 | Návrh | Adresa na Pages | Vizuální princip |
 | --- | --- | --- |
 | A · Podpis | [Úvod](https://polik9000.github.io/My-web/) | Osobní úvod, modrá kresba, portrét a ukázky práce. |
-| B · Hřebeny | [Úvod](https://polik9000.github.io/My-web/hrebeny/) | Beskydy, čitelné sportovní písmo a příběhy jednotlivých projektů. |
-| C · Zápisník | [Úvod](https://polik9000.github.io/My-web/zapisnik/) | Fotografie, skici a zápisky ze školy, festivalu a závodů. |
-| D · Galerie | [Úvod](https://polik9000.github.io/My-web/galerie/) | Stálý profil po straně s velkou proměnlivou ukázkou práce. |
+| B · Hřebeny | [Úvod](https://polik9000.github.io/My-web/hrebeny/) | Výhled z Lysé hory v úvodu i pod sportovními výsledky. Zlaté odkazy na tmavém pozadí. |
+| C · Zápisník | [Úvod](https://polik9000.github.io/My-web/zapisnik/) | Na telefonu stojí portrét vedle nadpisu. Po ukázce běžecké aplikace následuje krátký seznam dalších projektů. |
+| D · Galerie | [Úvod](https://polik9000.github.io/My-web/galerie/) | Velké plakáty pod sebou na telefonu a tabletu. Na počítači zůstává profil po straně a galerie s náhledy. |
 
 ## Spuštění
 
@@ -42,7 +42,7 @@ python3 -m playwright install chromium
 python3 tests/browser.py
 ```
 
-Testy ověřují všechny stránky od 320 po 1 440 px, navigaci mezi návrhy a studiemi, mobilní menu, klávesnici, detailní výpočty a dostupnost projektů bez skriptů. Aktualizaci osmi náhledů pro sdílení spustíš příkazem `python3 tests/previews.py`. Poté zopakuj sestavení.
+Testy ověřují všechny stránky od 320 po 1 440 px, navigaci mezi návrhy a studiemi, mobilní menu, klávesnici, detailní výpočty a dostupnost projektů bez skriptů. V Galerii kontrolují i přechod mezi seznamem a přepínáním projektů při změně šířky přes 860 px. Aktualizaci osmi náhledů pro sdílení spustíš příkazem `python3 tests/previews.py`. Poté zopakuj sestavení.
 
 ## GitHub Pages a vlastní doména
 

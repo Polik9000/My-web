@@ -67,10 +67,16 @@ const noteLine = `<svg aria-hidden="true" viewBox="0 0 306 23" preserveAspectRat
 
 function zapisnik(ctx) {
   const {img} = ctx
+  const entries = [
+    ['kudy', 'Po závodě', 'Jak to počítám'],
+    ['ctu', 'Mezi knížkami', 'O festivalu i aplikaci'],
+    ['nebe', 'Na cestě', 'Kam vede trasa'],
+    ['atlas', 'Nad mapou', 'Nahlédnout do atlasu'],
+  ]
   return `<div class="desk-intro wrap">
-    <a href="#o-mne" class="print taped">${img('tobias','Tobiáš Otta mezi knihami.', '', true)}<span class="hand">To jsem já! ${icon('up')}</span></a>
+    <a href="#o-mne" class="print taped" aria-label="To jsem já! Více o mně">${img('tobias','Tobiáš Otta mezi knihami.', '', true)}<span class="hand">To jsem já! ${icon('up')}</span></a>
     <div class="book-title"><h1>Co dělám<br><span>po škole?${noteLine}</span></h1>
-    <p>Jsem Tobiáš Otta. Studuju ve Frýdku‑Místku, běhám orienťák, hraju v kapele a pomáhám pořádat Čtu ve městě. A vyvíjím aplikace.</p>
+    <p>Běhám <a href="#sport">orienťák</a>, hraju v kapele a pomáhám pořádat <a href="${projects.ctu.slug}/">Čtu ve městě</a>. Ze závodů i z festivalu si nosím nápady na aplikace.</p>
     ${link('#projekty','Listovat zápisníkem','down','btn')}</div>
     <a href="${projects.kudy.slug}/" class="fold">
       ${img('buzola','', '',true)}<span class="hand">Kudy jsem měl běžet?</span>
@@ -78,11 +84,11 @@ function zapisnik(ctx) {
     </a>
   </div>
   <section class="pages wrap" id="projekty"><h2>Na čem pracuju</h2>
-    ${['ctu','kudy','nebe','atlas'].map((key,i)=>{
+    ${entries.map(([key,note,cta])=>{
       const p=projects[key]
       return `<a class="paper ${key}" href="${p.slug}/">
         <div class="taped sample">${cover(ctx,key)}</div>
-        <div><span class="hand">${['Mezi knížkami','Po závodě','Na cestě','Nad mapou'][i]}</span><h3>${p.title}</h3><p>${p.short}</p><span class="text-link">${['O festivalu i aplikaci','Jak to počítám','Kam vede trasa','Nahlédnout do atlasu'][i]} ${icon('arrow')}</span></div></a>`
+        <div><span class="hand">${note}</span><h3>${p.title}</h3><p>${p.short}</p><span class="text-link">${cta} ${icon('arrow')}</span></div></a>`
     }).join('')}
   </section>${experiments(ctx,false)}${bio(ctx)}${sport(ctx)}${experience()}`
 }
@@ -94,12 +100,14 @@ function galerie(ctx) {
       <button class="round" data-step="-1" aria-label="Předchozí projekt">${icon('back')}</button>
       <button class="round" data-step="1" aria-label="Následující projekt">${icon('arrow')}</button>
     </div></div>
-    <div class="slides" aria-live="polite">
+    <div class="slides">
     ${order.map((key,i)=>{
       const p=projects[key]
       return `<article class="slide ${key}" id="slide-${key}">
-        <a href="${p.slug}/" class="poster" aria-label="${p.title} – detail projektu">${cover(ctx,key,!i)}</a>
-        <div class="legend"><div><h2>${p.title}</h2><p>${p.short}</p></div>${link(p.slug+'/','O projektu','arrow','btn')}</div>
+        <a href="${p.slug}/" class="poster">${cover(ctx,key,!i)}
+          <div class="legend"><div><h2>${p.title}</h2><p class="caption">${p.kind}</p><p class="synopsis">${p.short}</p></div>
+          <span class="btn"><span>O projektu</span>${icon('arrow')}</span></div>
+        </a>
       </article>`
     }).join('')}</div>
     <div class="reel" role="group" aria-label="Vybrat projekt" hidden>${order.map(key=>`<button aria-controls="slide-${key}" type="button">${ctx.img(({ctu:'namesti',kudy:'buzola',atlas:'atlas',nebe:'nebe'})[key],'')}<span>${projects[key].title}</span></button>`).join('')}</div>

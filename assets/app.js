@@ -86,36 +86,47 @@ if (reel) {
   const controls = get('.controls')
   const gallery = get('.gallery')
   const slides = get('.slides')
-  let current = 0
+  let current = history.state?.project || 0
   function select(index) {
     current = (index + posters.length) % posters.length
     posters.forEach((card, i) => {
-      card.hidden = i !== current
+      card.hidden = !mobile.matches && i !== current
       thumbs[i].setAttribute('aria-pressed', String(i === current))
     })
-    // Remember the project when returning via browser Back.
-    history.replaceState({ project:current }, '')
   }
-  controls.hidden = reel.hidden = false
-  select(history.state?.project || 0)
+  function adaptGallery() {
+    // Narrow screens show every link in reading order. Keep the desktop
+    // selection when the reader rotates a tablet or returns to the page.
+    const active = posters.findIndex(card => card.contains(document.activeElement))
+    if (active >= 0) current = active
+    controls.hidden = reel.hidden = mobile.matches
+    slides.setAttribute('aria-live', mobile.matches ? 'off' : 'polite')
+    select(current)
+  }
+  function showProject(index) {
+    select(index)
+    history.replaceState({ ...history.state, project:current }, '')
+  }
+  adaptGallery()
+  mobile.addEventListener('change', adaptGallery)
   for (const button of controls.children) {
-    button.addEventListener('click', () => select(current + Number(button.dataset.step)))
+    button.addEventListener('click', () => showProject(current + Number(button.dataset.step)))
   }
-  thumbs.forEach((button, i) => button.addEventListener('click', () => select(i)))
+  thumbs.forEach((button, i) => button.addEventListener('click', () => showProject(i)))
   gallery.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+    if (mobile.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
     event.preventDefault()
-    select(current + (event.key === 'ArrowLeft' ? -1 : 1))
+    showProject(current + (event.key === 'ArrowLeft' ? -1 : 1))
     if (reel.contains(event.target)) thumbs[current].focus()
     if (slides.contains(event.target)) get('.poster', posters[current]).focus()
   })
   let touch
-  slides.addEventListener('touchstart', event => { touch = event.touches.length === 1 ? event.touches[0] : null }, {passive:true})
+  slides.addEventListener('touchstart', event => { touch = !mobile.matches && event.touches.length === 1 ? event.touches[0] : null }, {passive:true})
   slides.addEventListener('touchend', event => {
     if (!touch || event.touches.length) return
     const dx = event.changedTouches[0].clientX - touch.clientX
     const dy = event.changedTouches[0].clientY - touch.clientY
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) select(current - Math.sign(dx))
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) showProject(current - Math.sign(dx))
     touch = null
   }, {passive:true})
 }

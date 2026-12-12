@@ -39,7 +39,12 @@ h3 {font-family:var(--font); font-weight:650}
 .story .square {filter:brightness(.85)}
 .story .phones {bottom:-14%}
 .story .ctulogo {top:36%; left:9%}
-.sport {background:#f8bc60; --ink:#11201e; --accent:#11201e; --muted:#28372a; color:var(--ink)}
+.sport {
+  background:linear-gradient(105deg, #10201ec9, #10201ef2 74%), url("img/beskydy.webp") center 48% / cover;
+  border-block:1px solid #ffffff14;
+  --muted:#e0e7e4;
+}
+.sport .links a,.races .icon {color:var(--accent)}
 .sport a:hover {text-decoration:underline}
 .sport .wrap {padding-block:calc(var(--gap)*.75)}
 .about figure {width:88%; justify-self:center}
@@ -50,6 +55,9 @@ h3 {font-family:var(--font); font-weight:650}
 .events article:first-child::before {top:14px}
 footer {background:#081816}
 .mail {color:var(--accent)}
+@media(max-width:760px) {
+  .sport {background-image:linear-gradient(#10201ec4,#10201ef5 70%),url("img/beskydy-s.webp")}
+}
 @media(max-width:860px) {
   .mast-in {padding-block:14px}
   .brand {font-size:1.35rem}

@@ -94,8 +94,28 @@ def exercise(page, route, index):
     page.wait_for_url(base + variants[(index+1) % 4] + stories[1])
     page.locator('.next').click()
     page.wait_for_url(base + variants[(index+1) % 4] + stories[2])
+    if route == "zapisnik/":
+        visit(page, route, 360)
+        assert page.locator(".print").is_visible()
+        assert page.locator(".fold").is_hidden()
+        assert page.locator(".paper:visible").count() == 4
+        page.locator(".paper.kudy").click()
+        page.wait_for_url(base + route + stories[1])
     if route == "galerie/":
         visit(page, route, 390, 844)
+        assert page.locator(".reel").is_hidden() and page.locator(".controls").is_hidden()
+        assert page.locator(".slide:visible .poster").count() == 4
+        # A poster and its caption must both open the same story, including
+        # those that would be hidden by the desktop slideshow.
+        for key, story in [("ctu", 2), ("kudy", 1), ("atlas", 4), ("nebe", 3)]:
+            target = ".legend" if story % 2 else ".art"
+            page.locator(f"#slide-{key} {target}").click()
+            page.wait_for_url(base + route + stories[story])
+            page.go_back()
+            assert page.locator(".slide:visible").count() == 4
+        page.set_viewport_size(dict(width=1280, height=800))
+        page.locator(".reel").wait_for()
+        assert page.locator(".slide:visible").count() == 1
         page.locator('[data-step="-1"]').click()
         assert page.locator('#slide-nebe').is_visible()
         page.keyboard.press('ArrowRight')
@@ -104,6 +124,12 @@ def exercise(page, route, index):
         page.locator('.slide:visible .btn').click()
         page.wait_for_url(base + route + stories[1])
         page.go_back()
+        assert page.locator('#slide-kudy').is_visible()
+        page.set_viewport_size(dict(width=860, height=820))
+        page.locator(".reel").wait_for(state="hidden")
+        assert page.locator(".slide:visible").count() == 4
+        page.set_viewport_size(dict(width=861, height=820))
+        page.locator(".reel").wait_for()
         assert page.locator('#slide-kudy').is_visible()
 
 
@@ -122,7 +148,7 @@ if __name__ == '__main__':
             for case in stories:
                 path = variant + case
                 visit(page, path, 1440)
-                for w in [1440,1280,1151,1024,900,861,860,768,680,600,430,390,360,320]:
+                for w in [1440,1280,1151,1024,900,861,860,768,701,700,680,601,600,430,390,360,320]:
                     check_layout(page, path, w)
                     if os.getenv('AXE_JS') and w in [1440,390]:
                         check_axe(page, path, w)

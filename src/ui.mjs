@@ -43,7 +43,7 @@ export function nav(ctx) {
   const order = gallery ? [0,4,1,2,3] : book ? [0,4,1,3,2] : trail ? [0,3,1,2,4] : [0,1,2,3,4]
   return `<header class="mast"><div class="wrap mast-in">
     <a class="brand" href="${key ? home : '#top'}" aria-label="Tobiáš Otta – úvod">${marks[theme.id]}${gallery ? img('tobias','', 'avatar',true) : ''}<span>Tobiáš Otta</span></a>
-    ${gallery ? '<p class="rail-intro">Studuju ve Frýdku-Místku. Běhám s mapou, pomáhám pořádat čtenářský festival a vyvíjím aplikace.</p>' : ''}
+    ${gallery ? `<p class="rail-intro">Studuju ve Frýdku-Místku. <a href="${home}#sport">Běhám s mapou</a>, pomáhám pořádat <a href="${home}${projects.ctu.slug}/">Čtu ve městě</a> a vyvíjím aplikace.</p>` : ''}
     <button class="toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span>Menu</span>${icon('menu')}${icon('close')}</button>
     <nav id="menu" aria-label="Hlavní navigace">
       ${order.map(i=>`<a href="${home}#${items[i][0]}">${items[i][1]}</a>`).join('')}

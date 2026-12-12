@@ -7,6 +7,8 @@ body>main,footer {margin-left:var(--rail)}
 .brand {flex-direction:column; align-items:flex-start; font-size:clamp(1.95rem,2.4vw,2.5rem); gap:20px; letter-spacing:-.06em}
 .avatar {width:86px; height:86px; border-radius:50%; object-fit:cover}
 .rail-intro {margin:14px 0 clamp(20px,4.3vh,44px); font-size:clamp(.97rem,1.14vw,1.08rem); line-height:1.55}
+.rail-intro a {color:var(--ink); text-decoration:underline; text-decoration-color:#f7baffaa}
+.rail-intro a:hover {color:var(--accent)}
 #menu {flex-direction:column; align-items:flex-start; gap:0; font-size:1.04rem; font-weight:550; width:100%}
 #menu a:not(.contact-nav) {display:block; padding:9px 0; width:100%; color:var(--muted)}
 #menu a:not(.contact-nav):hover,#menu a:not(.contact-nav)[aria-current] {color:var(--ink); text-decoration:none}
@@ -23,6 +25,7 @@ body>main,footer {margin-left:var(--rail)}
 .slide+.slide {margin-top:48px}
 .gallery:has(.reel:not([hidden])) .slide {margin:0; animation:appear .32s ease-out}
 @keyframes appear {from{opacity:.45; transform:translateX(7px)}}
+.caption {display:none}
 .poster {display:block; border-radius:var(--radius)}
 .gallery .art {aspect-ratio:2.08; width:100%; max-height:56svh; min-height:306px}
 .gallery .art-ctu {background:#a689ce}
@@ -43,7 +46,7 @@ body>main,footer {margin-left:var(--rail)}
 .legend h2 {font-size:clamp(1.75rem,2.7vw,2.85rem)}
 .legend p {max-width:60ch; line-height:1.48; margin-top:10px; font-size:clamp(1rem,1.23vw,1.15rem)}
 .legend .btn {flex:none; padding:14px 20px; background:white; border-radius:10px; gap:14px}
-.legend .btn:hover {background:var(--accent); box-shadow:none}
+.poster:hover .btn,.poster:focus-visible .btn {background:var(--accent); box-shadow:none}
 .reel {display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
 .reel button {display:flex; gap:12px; text-align:left; align-items:center; border-top:2px solid #ffffff30; padding-top:14px; font-size:.875rem; font-weight:550; line-height:1.28; color:var(--muted); transition:border-color .2s}
 .reel button[aria-pressed=true],.reel button:hover {border-color:var(--accent); color:var(--ink)}
@@ -89,51 +92,59 @@ footer .mail {color:var(--accent)}
   .gallery .art {max-height:50svh}
   .legend {margin-block:18px 22px}
 }
+/* Mobile exhibition. The poster and its caption are one link. */
 @media(max-width:860px) {
-  :root {--rail:0px; --pad:5.6vw}
+  :root {--rail:0px; --pad:clamp(20px,5.6vw,42px); --gap:48px}
   .mast {position:relative; width:auto; background:transparent; overflow:visible; border-right:0}
   .mast-in {flex-direction:row; align-items:center; justify-content:space-between; padding:19px 0 0; width:calc(100% - var(--pad) * 2)}
-  .brand {flex-direction:row; align-items:center; font-size:1.45rem; gap:12px}
-  .avatar {width:46px; height:46px}
-  .rail-links {display:none}
-  .rail-intro {order:4; flex-basis:100%; font-size:1.05rem; margin:17px 0 0; padding-bottom:23px; border-bottom:1px solid var(--line)}
+  .brand {flex-direction:row; align-items:center; font-size:1.35rem; gap:10px}
+  .avatar {width:44px; height:44px}
+  .rail-links,.case .rail-intro {display:none}
+  .rail-intro {
+    order:4; flex-basis:100%; margin:clamp(28px,6vw,44px) 0 0; max-width:32ch;
+    color:var(--muted); font:500 clamp(1.39rem,6.32vw,2.35rem)/1.25 var(--heading);
+    letter-spacing:-.043em;
+  }
   .toggle:not([hidden])+#menu {top:75px}
   .contact-nav {margin-bottom:0}
-  .gallery {padding-top:27px}
-  .gallery h1 {font-size:clamp(1.7rem,5.2vw,2.8rem)}
-  .gallery-title {margin-bottom:20px}
-  .gallery .art {min-height:0; aspect-ratio:1.68}
-  .gallery .phones {height:80%}
-  .legend {gap:22px}
+  .gallery {padding:36px 0 40px}
+  .gallery-title {margin:0 0 16px}
+  .gallery h1 {font-size:clamp(1.32rem,4.7vw,2rem); letter-spacing:-.04em}
+  .poster {--panel:#1f1d25; background:var(--panel); overflow:hidden}
+  .slide+.slide {margin-top:32px}
+  .gallery .art {min-height:0; max-height:none; aspect-ratio:2.08; border-radius:0}
+  .gallery .art::after {content:""; position:absolute; inset:0; background:linear-gradient(transparent 57%,var(--panel))}
+  .gallery .phones {height:94%; right:6%; bottom:-3%}
+  .legend {gap:14px; margin:0; padding:6px 24px 22px; background:var(--panel)}
+  .legend .synopsis,.legend .btn span {display:none}
+  .legend h2 {font-size:clamp(1.52rem,7vw,2.1rem); line-height:1.11; letter-spacing:-.042em}
+  .legend .caption {display:block; font-size:.94rem; line-height:1.4; margin-top:5px; color:#f4f0f7}
+  .legend .btn {padding:0; width:44px; height:44px; background:var(--accent); border-radius:50%}
+  .poster:hover .btn,.poster:focus-visible .btn {background:var(--ink)}
   .about,.sport .wrap {grid-template-columns:1fr; gap:28px}
   .about figure img {aspect-ratio:1.32}
-  .reel button {flex-direction:column; align-items:start; font-size:.84rem}
-  .reel img {width:100%; height:70px}
-  .case .rail-intro {display:none}
+  .sport {background:#232029; --ink:#fcf9fe; --muted:#cdc7d4}
+  .races strong {color:var(--accent)}
+  .events,.other>div {margin-top:23px}
+  .block {--gap:48px}
 }
 @media(max-width:600px) {
-  .gallery {padding-bottom:42px}
-  .gallery-title {margin-bottom:15px; gap:8px}
-  .gallery h1 {font-size:clamp(1.39rem,6.6vw,2.2rem)}
-  .controls {gap:6px}
-  .controls button {width:39px; height:39px}
-  .gallery .art {aspect-ratio:1.52}
-  .gallery .phones {height:81%; right:5%}
-  .gallery .ctulogo {width:24%; top:26%; left:8%}
-  .gallery .compass {top:4%; width:79%}
-  .gallery .stats {width:77%; bottom:0; left:33%; border-radius:10px; border-width:4px}
-  .gallery .line-map {width:82%; left:4%; top:19%}
-  .gallery .atlas-shot {width:119%; left:8%; top:11%}
-  .legend {display:block; margin:20px 0}
-  .legend p {font-size:1rem}
-  .legend h2 {font-size:1.65rem}
-  .legend .btn {font-size:.9rem; margin-top:17px; padding:12px 16px}
-  .reel {gap:10px}
-  .reel button {font-size:.75rem; gap:6px; padding-top:9px}
-  .reel img {height:50px}
-  .events,.other>div {margin-top:23px}
-  .rail-intro {font-size:1rem; line-height:1.5}
+  .gallery {padding-bottom:26px}
+  .poster {--panel:var(--bg); margin-inline:calc(-1 * var(--pad)); border-radius:0}
+  .poster:focus-visible {outline-offset:-4px}
+  .gallery .art {aspect-ratio:1.36}
+  .gallery .art-ctu {aspect-ratio:1.25}
+  .gallery .phones {height:74%; right:4%; bottom:2%}
+  .gallery .ctulogo {width:24%; top:27%; left:7%}
+  .gallery .compass {top:4%; width:84%}
+  .gallery .stats {width:84%; bottom:1%; left:29%; border-radius:10px; border-width:4px}
+  .gallery .line-map {width:83%; left:6%; top:12%}
+  .gallery .slope {bottom:1%; opacity:.6}
+  .gallery .atlas-shot {width:113%; left:5%; top:8%}
+  .legend {padding:2px var(--pad) 12px}
+  .legend .caption {font-size:clamp(.85rem,3.8vw,1rem)}
 }
+
 @media(min-width:1200px) {
   :root {--pad:clamp(68px,5.2vw,80px)}
 }
