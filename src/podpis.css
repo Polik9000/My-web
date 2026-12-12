@@ -1,0 +1,82 @@
+/* A · a white studio, a single blue pen */
+:root {--accent:#2548ef; --ink:#141722; --muted:#474f5e}
+.inkmark {width:52px; color:var(--accent); margin-right:1px}
+.mast-in {padding-block:27px}
+.contact-nav {background:var(--ink)}
+.hello {display:grid; grid-template-columns:1.13fr 1fr; align-items:center; padding:clamp(32px,3.55vw,64px) 0 clamp(54px,5.25vw,90px)}
+.hello .hand {display:inline-block; transform:rotate(-5deg); color:var(--accent); font-size:clamp(2rem,3.55vw,3.15rem); margin-left:-3px}
+.hello h1 {font-size:clamp(3.2rem,7.35vw,6.8rem); margin:10px 0 24px -.047em; letter-spacing:-.066em; word-spacing:.075em; line-height:1.14; white-space:nowrap}
+.hello h1 span {color:var(--accent); margin-left:.012em}
+.hello p {font-size:clamp(1.15rem,1.52vw,1.39rem); max-width:42ch; line-height:1.58; letter-spacing:-.012em}
+.hello .links {margin-top:32px; gap:15px 32px}
+.hello .btn {padding:18px 26px}
+.hello .text-link .icon {display:none}
+.hello .text-link {text-decoration:underline; text-underline-offset:.32em; text-decoration-color:#8f95a4}
+.portrait {color:var(--accent); margin-right:-5%; margin-left:-1%}
+.portrait>svg {width:100%; overflow:visible}
+.portrait .sketch {transform-origin:center; animation:sketch .6s cubic-bezier(.17,.8,.44,1)}
+@keyframes sketch {from{opacity:0; transform:scale(.88) rotate(-4deg)}}
+.section-title {margin-bottom:28px}
+.section-title .text-link {gap:6px; color:var(--accent)}
+.work-pair {display:grid; grid-template-columns:1fr 1fr; gap:30px}
+.work-pair .art {aspect-ratio:1.6}
+.work-pair .art-ctu {background:#ddccff}
+.work-pair .square {display:none}
+.work-pair .ctulogo {width:24%; top:28%; left:9%; rotate:-7deg}
+.work-pair .art .phones {right:5%; bottom:-10%; width:57%}
+.work-pair .phone1 {transform:rotate(9deg) translateY(3%)}
+.work-pair .compass {width:76%; top:1%}
+.work-pair .stats {width:77%; bottom:-8%; left:-4%}
+.strip {display:grid; grid-template-columns:1fr .95fr; margin-top:48px; align-items:center; background:#194fa2; color:white; border-radius:var(--radius); isolation:isolate; overflow:hidden}
+.strip>div:first-child {padding:38px 0 38px 46px; position:relative; z-index:1}
+.strip p {color:#ebf3ff; font-size:1.02rem; margin:14px 0 12px; max-width:44ch}
+.strip .art {border-radius:0}
+.strip .text-link:hover {color:white}
+.podpis .about figure img {aspect-ratio:1.26; object-position:56%}
+.sport {--ink:white; --muted:#e7edff; --accent:white; --soft:#2346d6; color:var(--ink)}
+.sport .races a:hover {text-decoration:underline}
+.experiments .other {margin-bottom:0}
+footer {background:var(--ink); color:#fff; --muted:#c8ccda; --accent:#b4c8ff}
+@media(min-width:861px) and (max-width:980px) {
+  .mast-in {gap:12px}
+  .inkmark {width:41px}
+  .brand {font-size:1.22rem}
+  #menu {gap:14px}
+  .contact-nav {padding-inline:13px}
+}
+@media(max-width:860px) {
+  .mast-in {padding-block:15px}
+  .inkmark {width:43px}
+  .hello {grid-template-columns:1.22fr 1fr; padding-top:50px}
+  .hello h1 {font-size:8vw}
+  .hello p {font-size:1.04rem}
+  .hello .links {gap:18px; margin-top:22px}
+  .hello .btn {padding:15px 20px}
+  .portrait {margin-inline:0 -6%}
+  .work-pair {gap:22px}
+  .strip>div:first-child {padding:28px 0 28px 28px}
+  .podpis .about figure img {aspect-ratio:1.5}
+}
+@media(max-width:680px) {
+  .hello {display:flex; flex-direction:column; padding:12px 0 54px; text-align:center}
+  .portrait {order:-1; width:min(78vw,346px); margin:0 0 20px}
+  .hello .hand {font-size:1.98rem}
+  .hello h1 {font-size:clamp(2.85rem,14.4vw,4.7rem); margin:5px 0 16px}
+  .hello p {max-width:39ch; margin:auto}
+  .hello .links {justify-content:center; gap:21px}
+  .section-title {margin-bottom:20px; gap:9px}
+  .section-title h2 {font-size:clamp(1.54rem,6.9vw,2.1rem)}
+  .section-title .text-link {font-size:.875rem; gap:4px}
+  .work-pair {grid-template-columns:1fr; gap:32px}
+  .strip {grid-template-columns:1fr; margin-top:34px}
+  .strip>div:first-child {padding:28px 24px 2px}
+  .strip .art {aspect-ratio:1.95}
+  .strip .line-map {width:71%; top:0}
+  .strip .seal {width:15%}
+  .strip p {font-size:.965rem}
+}
+@media(max-width:360px) {
+  .section-title .text-link {display:none}
+  .hello .btn {padding:14px 15px}
+  .hello .links {gap:14px}
+}

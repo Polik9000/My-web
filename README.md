@@ -1,41 +1,51 @@
-# Tobiáš Otta — osobní web
+# Tobiáš Otta
 
-Statické české portfolio. Bez frameworku, externích fontů, analytiky, cookies a závislostí.
+České osobní portfolio. Na GitHub Pages běží čtyři samostatné návrhy. Výchozí je zatím Podpis. Každý obsahuje úvodní stránku a čtyři případové studie. Základ obsahu a odkazy jsou ve statickém HTML.
 
-## Spuštění a údržba
+| Návrh | Adresa na Pages | Vizuální princip |
+| --- | --- | --- |
+| A · Podpis | [Úvod](https://polik9000.github.io/My-web/) | Osobní úvod, modrá kresba, portrét a ukázky práce. |
+| B · Hřebeny | [Úvod](https://polik9000.github.io/My-web/hrebeny/) | Beskydy, čitelné sportovní písmo a příběhy jednotlivých projektů. |
+| C · Zápisník | [Úvod](https://polik9000.github.io/My-web/zapisnik/) | Fotografie, skici a zápisky ze školy, festivalu a závodů. |
+| D · Galerie | [Úvod](https://polik9000.github.io/My-web/galerie/) | Stálý profil po straně s velkou proměnlivou ukázkou práce. |
 
-- Otevři `index.html` v prohlížeči nebo spusť `python -m http.server 8000`.
-- Text, CSS, SVG ilustrace i jednoduchý filtr projektů jsou v `index.html`.
-- GitHub Actions kontrolují interní navigaci a nasazují jediný HTML soubor do GitHub Pages. V Settings → Pages musí být zvolen zdroj GitHub Actions.
-- Výchozí předpokládaná adresa: https://polik9000.github.io/My-web/ (pokud není nastavena vlastní doména).
+## Spuštění
 
-## Obsah a zdroje
+Sestavení vyžaduje Node.js 22, validace a místní server Python 3.11 nebo novější. Žádné závislosti pro sestavení, cookies, externí fonty ani analytika.
 
-Výchozí podklad: soukromý pracovní dokument „Tobiáš Otta – přehled zkušeností a projektů“, 7. 11. 2026. Celý zdrojový dokument není publikován.
+```sh
+node build.mjs
+python3 tests/validate.py
+python3 -m http.server 8000 -d _site
+```
 
-Položky doplněné nad rámec tohoto dokumentu (11. 12. 2026):
+Otevři [místní web](http://127.0.0.1:8000/). Po každé změně spusť sestavení znovu. Adresář `_site` se znovu vytvoří. Na stránky se kopírují jen statické podklady, připravené styly, skript a vygenerovaný obsah.
 
-- [Agent Command Desk](https://github.com/Polik9000/agent-command-desk) — veřejná dokumentace; rozhraní nad Claude Code.
-- [World Through Their Eyes](https://github.com/Polik9000/World-through-their-eyes) — veřejná dokumentace; historický atlas s neúplně ověřeným datasetem.
-- [Collatz conjecture](https://github.com/Polik9000/Collatz-conjecture) — veřejná dokumentace; výzkumný experiment, nikoli důkaz domněnky.
-- [Integer Complexity Lab](https://github.com/Polik9000/integer-complexity-lab) — veřejná dokumentace; výpočty, certifikáty a Lean 4.
-- Rozvoj automatizace komunikace a newsletteru festivalu — doplněno z informací od autora, bez interních čísel a infrastruktury.
-- LinkedIn — odkaz z dřívějšího CV, ne z původního podkladového Markdownu.
+## Kde co upravit
 
-Další zdroje odkazují přímo na projekty a výsledkové profily ze stránky. Ilustrace jsou schematické, nejsou to skutečné mapy, grafy výsledků ani screenshoty aplikací. Neuvádějí se soukromé kontaktní údaje mimo výslovně schválený e-mail, osobní či rodinné záznamy, interní repozitáře, neověřené výsledky ani tvrzení o průlomu v matematice.
+- `src/content.mjs` obsahuje projekty, odkazy, zkušenosti a sportovní výsledky.
+- `src/layouts.mjs` tvoří individuální sestavy úvodních stránek. `src/ui.mjs` obsahuje společné části a `src/study.mjs` detail projektu.
+- `src/base.css` definuje společné prvky. Každý směr má vlastní soubor CSS, písmo, paletu a kompozici. Při načtení se stahuje jen jeden sestavený styl.
+- `assets/app.js` přidává mobilní menu, přepínač variant, ovládání Galerie a experiment s běžnou Collatzovou posloupností. Pro vstupy od 1 do 9 999 počítá až po první jedničku.
+- `assets/img` obsahuje podklady a náhledy pro sdílení. `assets/fonts` obsahuje sady Latin a Latin Extended i originální licence.
+- [Zdroje a autorství](ZDROJE.md) uvádí původ údajů i obrazových materiálů.
 
-## Poznámky k designu
+Po výběru návrhu bude potřeba přesunout vybraný směr do kořene, odstranit dočasnou navigaci i ostatní styly, zjednodušit generování a upravit testy. Dosud sdílené cesty lze zachovat krátkými přesměrováními.
 
-Tři přepínatelné návrhy nad stejným obsahem:
+## Kontrola v prohlížeči
 
-- Studio (výchozí): světlý typografický design, modrá, velké jméno a redakční projektové řádky.
-- Signal: tmavé technické portfolio, limetkový akcent, projektová mřížka.
-- Atlas: papírová barevnost, serifová typografie, orientační motiv.
+Volitelné vývojové testy používají Chromium a Playwright pro Python. Proměnnou `CHROMIUM` lze nastavit na vlastní spustitelný soubor. Při nastavení `AXE_JS` na lokální kopii `axe.min.js` proběhne i automatizovaná kontrola přístupnosti.
 
-Přímé odkazy mají parametr `?design=studio`, `?design=signal` nebo `?design=atlas`. Po výběru lze odstranit ostatní návrhy a přepínač. Rozhraní je responzivní, navigovatelné klávesnicí, s podporou omezeného pohybu. Projekty zůstávají čitelné i bez JavaScriptu.
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tests/browser.py
+```
 
-## Revize 11. 12. 2026
+Testy ověřují všechny stránky od 320 po 1 440 px, navigaci mezi návrhy a studiemi, mobilní menu, klávesnici, detailní výpočty a dostupnost projektů bez skriptů. Aktualizaci osmi náhledů pro sdílení spustíš příkazem `python3 tests/previews.py`. Poté zopakuj sestavení.
 
-- Přidán výslovně schválený veřejný e-mail tobiasotta@seznam.cz a vlastní doména https://nebepekloraj.eu/ dle autora.
-- Odstraněn Samet na GPB; nejasné hodnoty a formulace nahrazeny doloženými údaji nebo vypuštěny.
-- Hornická desítka 42:11 (2025) podle [výsledků](https://www.triatlony.com/index.php/bezecke-tabulky/zavody/46601-2025-11-01-hornicka-desitka/page/7). Novější osobní údaj nebyl v této revizi nezávisle potvrzen, proto se neuvádí jako ověřený osobní rekord.
+## GitHub Pages a vlastní doména
+
+Při zápisu na `main` a při ručním spuštění Actions připraví Pages, sestaví web, zkontrolují stránky a nahrají výsledek. Zdrojem Pages zůstává GitHub Actions. Proměnná `SITE_URL` vychází z výstupu `base_url` kroku `actions/configure-pages`. Adresa v mapě webu, kanonických odkazech, JSON-LD i náhledech pro sdílení se tak přizpůsobí nastavené doméně. Lokální výchozí adresa je `https://tobiasotta.cz/`.
+
+Pro přechod na `tobiasotta.cz` musí být doména aktivní u registrátora a přiřazená tomuto webu v nastavení Pages. Postup je v [dokumentaci GitHubu](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Po úpravě DNS a aktivaci HTTPS je potřeba nasadit web znovu. Alternativní návrhy mají během výběru `noindex,follow` a odkazují na kanonickou variantu téže stránky.

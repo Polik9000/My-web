@@ -1,0 +1,139 @@
+/* D · fixed profile and a project screening room */
+:root {--bg:#151418; --ink:#fcf9fe; --muted:#c0bcc8; --accent:#f7baff; --btn-ink:#191521; --soft:#25232b; --font:'dm-sans',Arial,sans-serif; --heading:'space-grotesk',Arial,sans-serif; --bold:700; --radius:18px; --pad:clamp(34px,4.7vw,80px); --rail:clamp(266px,23vw,354px); --max:1150px}
+body {font-weight:400}
+body>main,footer {margin-left:var(--rail)}
+.mast {position:fixed; top:0; bottom:0; left:0; width:var(--rail); overflow:auto; background:#1f1e23; border-right:1px solid #ffffff0f}
+.mast-in {flex-direction:column; align-items:start; justify-content:start; width:100%; min-height:100%; padding:clamp(32px,5.5vh,68px) clamp(28px,3vw,54px); gap:0}
+.brand {flex-direction:column; align-items:flex-start; font-size:clamp(1.95rem,2.4vw,2.5rem); gap:20px; letter-spacing:-.06em}
+.avatar {width:86px; height:86px; border-radius:50%; object-fit:cover}
+.rail-intro {margin:14px 0 clamp(20px,4.3vh,44px); font-size:clamp(.97rem,1.14vw,1.08rem); line-height:1.55}
+#menu {flex-direction:column; align-items:flex-start; gap:0; font-size:1.04rem; font-weight:550; width:100%}
+#menu a:not(.contact-nav) {display:block; padding:9px 0; width:100%; color:var(--muted)}
+#menu a:not(.contact-nav):hover,#menu a:not(.contact-nav)[aria-current] {color:var(--ink); text-decoration:none}
+#menu a:not(.contact-nav)[aria-current]::before {content:''; display:inline-block; width:10px; height:10px; margin-right:12px; border-radius:50%; background:var(--accent)}
+.contact-nav {flex-direction:row-reverse; gap:10px; margin-block:28px 32px; border-radius:10px; padding:14px 21px}
+.rail-links {margin-top:auto; display:flex; flex-wrap:wrap; gap:19px; color:var(--muted)}
+.rail-links .text-link {font-size:.875rem; gap:.3em}
+.gallery {padding-top:clamp(32px,5.5vh,68px); padding-bottom:clamp(58px,8vh,104px)}
+.gallery-title {margin:0 0 30px}
+.gallery h1 {font-size:clamp(2rem,4vw,4.2rem); letter-spacing:-.065em}
+.controls {display:flex; gap:10px}
+.controls button {border:1px solid #ffffff47; background:transparent; width:48px; height:48px}
+.controls .round:hover {transform:none}
+.slide+.slide {margin-top:48px}
+.gallery:has(.reel:not([hidden])) .slide {margin:0; animation:appear .32s ease-out}
+@keyframes appear {from{opacity:.45; transform:translateX(7px)}}
+.poster {display:block; border-radius:var(--radius)}
+.gallery .art {aspect-ratio:2.08; width:100%; max-height:56svh; min-height:306px}
+.gallery .art-ctu {background:#a689ce}
+.gallery .square {object-position:50% 50%}
+.gallery .phones {height:91%; aspect-ratio:1.06; width:auto; right:6%; bottom:-3%; transform:rotate(5deg)}
+.gallery .phone1 {transform:rotate(4deg) translateY(3%)}
+.gallery .phone2 {transform:rotate(-11deg)}
+.gallery .ctulogo {width:23%; left:11%; top:26%; transform:rotate(-4deg)}
+.gallery .art-kudy {background:#b3cbab}
+.gallery .compass {width:65%; left:-4%; top:7%; transform:rotate(-15deg)}
+.gallery .stats {width:63%; left:46%; bottom:10%; transform:rotate(6deg); border-width:7px; border-radius:18px}
+.gallery .art-nebe {background:#194fa2}
+.gallery .line-map {width:69%; top:8%; left:13%}
+.gallery .slope {bottom:-5%}
+.gallery .art-atlas {background:#fdb66f}
+.gallery .atlas-shot {width:73%; top:9%; left:14%; transform:rotate(-3deg)}
+.legend {display:flex; justify-content:space-between; align-items:center; gap:36px; margin:27px 0 32px}
+.legend h2 {font-size:clamp(1.75rem,2.7vw,2.85rem)}
+.legend p {max-width:60ch; line-height:1.48; margin-top:10px; font-size:clamp(1rem,1.23vw,1.15rem)}
+.legend .btn {flex:none; padding:14px 20px; background:white; border-radius:10px; gap:14px}
+.legend .btn:hover {background:var(--accent); box-shadow:none}
+.reel {display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.reel button {display:flex; gap:12px; text-align:left; align-items:center; border-top:2px solid #ffffff30; padding-top:14px; font-size:.875rem; font-weight:550; line-height:1.28; color:var(--muted); transition:border-color .2s}
+.reel button[aria-pressed=true],.reel button:hover {border-color:var(--accent); color:var(--ink)}
+.reel button[aria-pressed=true] {color:var(--accent)}
+.reel img {width:clamp(50px,5vw,75px); height:49px; object-fit:cover; border-radius:5px}
+.reel button:nth-child(2) img {background:#b3cbab}
+.reel button:last-child img {background:white; object-fit:contain; padding:5px}
+.block {--gap:clamp(60px,6.6vw,112px)}
+.experiments,.about,.experience {border-top:1px solid var(--line)}
+.experience,.other {display:block}
+.events,.other>div {margin-top:40px}
+.about {grid-template-columns:1fr 1.5fr; gap:5%}
+.about figure img {aspect-ratio:4/5}
+.about figcaption {text-align:center}
+.sport {background:var(--accent); --muted:#43314b; --ink:#1f1b28; color:var(--ink); --accent-link:var(--ink)}
+.sport a:hover {color:var(--ink); text-decoration:underline}
+.sport .wrap {grid-template-columns:1fr 1.25fr; gap:6%}
+footer {background:var(--bg)}
+footer .mail {color:var(--accent)}
+.selector {background:#2f2c37}
+@media(min-width:861px) and (max-width:1150px) {
+  :root {--rail:246px; --pad:3.9vw}
+  .math,.about,.sport .wrap,.study-head {grid-template-columns:1fr; gap:32px}
+  .about figure {max-width:310px}
+  .about figure img {aspect-ratio:1}
+  .study-head .art {aspect-ratio:1.55}
+  .gallery .phones {height:84%; right:5%; bottom:0}
+  .reel button {display:block}
+  .reel button img {display:none}
+  .legend {gap:16px}
+  .legend .btn {font-size:.875rem; padding:13px 15px}
+  .rail-links {gap:13px}
+}
+@media(min-width:861px) and (max-height:775px) {
+  .mast-in {padding-block:26px}
+  .brand {gap:12px}
+  .avatar {width:66px; height:66px}
+  .rail-intro {font-size:.94rem; margin-block:12px 20px}
+  #menu a:not(.contact-nav) {padding:7px 0}
+  .contact-nav {margin-block:18px}
+  .gallery {padding-top:30px}
+  .gallery-title {margin-bottom:20px}
+  .gallery .art {max-height:50svh}
+  .legend {margin-block:18px 22px}
+}
+@media(max-width:860px) {
+  :root {--rail:0px; --pad:5.6vw}
+  .mast {position:relative; width:auto; background:transparent; overflow:visible; border-right:0}
+  .mast-in {flex-direction:row; align-items:center; justify-content:space-between; padding:19px 0 0; width:calc(100% - var(--pad) * 2)}
+  .brand {flex-direction:row; align-items:center; font-size:1.45rem; gap:12px}
+  .avatar {width:46px; height:46px}
+  .rail-links {display:none}
+  .rail-intro {order:4; flex-basis:100%; font-size:1.05rem; margin:17px 0 0; padding-bottom:23px; border-bottom:1px solid var(--line)}
+  .toggle:not([hidden])+#menu {top:75px}
+  .contact-nav {margin-bottom:0}
+  .gallery {padding-top:27px}
+  .gallery h1 {font-size:clamp(1.7rem,5.2vw,2.8rem)}
+  .gallery-title {margin-bottom:20px}
+  .gallery .art {min-height:0; aspect-ratio:1.68}
+  .gallery .phones {height:80%}
+  .legend {gap:22px}
+  .about,.sport .wrap {grid-template-columns:1fr; gap:28px}
+  .about figure img {aspect-ratio:1.32}
+  .reel button {flex-direction:column; align-items:start; font-size:.84rem}
+  .reel img {width:100%; height:70px}
+  .case .rail-intro {display:none}
+}
+@media(max-width:600px) {
+  .gallery {padding-bottom:42px}
+  .gallery-title {margin-bottom:15px; gap:8px}
+  .gallery h1 {font-size:clamp(1.39rem,6.6vw,2.2rem)}
+  .controls {gap:6px}
+  .controls button {width:39px; height:39px}
+  .gallery .art {aspect-ratio:1.52}
+  .gallery .phones {height:81%; right:5%}
+  .gallery .ctulogo {width:24%; top:26%; left:8%}
+  .gallery .compass {top:4%; width:79%}
+  .gallery .stats {width:77%; bottom:0; left:33%; border-radius:10px; border-width:4px}
+  .gallery .line-map {width:82%; left:4%; top:19%}
+  .gallery .atlas-shot {width:119%; left:8%; top:11%}
+  .legend {display:block; margin:20px 0}
+  .legend p {font-size:1rem}
+  .legend h2 {font-size:1.65rem}
+  .legend .btn {font-size:.9rem; margin-top:17px; padding:12px 16px}
+  .reel {gap:10px}
+  .reel button {font-size:.75rem; gap:6px; padding-top:9px}
+  .reel img {height:50px}
+  .events,.other>div {margin-top:23px}
+  .rail-intro {font-size:1rem; line-height:1.5}
+}
+@media(min-width:1200px) {
+  :root {--pad:clamp(68px,5.2vw,80px)}
+}

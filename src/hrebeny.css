@@ -1,0 +1,89 @@
+/* B · sunrise over the Beskids */
+:root {--bg:#10201e; --ink:#fbfffa; --muted:#c1ceca; --accent:#ffbd57; --btn-ink:#13211d; --soft:#1d3330; --font:'dm-sans',Arial,sans-serif; --heading:'barlow-condensed',Impact,sans-serif; --radius:10px; --max:1240px}
+body {font-weight:400}
+h1,h2,.story h3,.next {text-transform:uppercase; letter-spacing:-.022em; line-height:.97}
+h2 {font-size:clamp(2.7rem,5vw,4.8rem)}
+h3 {font-family:var(--font); font-weight:650}
+.home .mast {position:absolute; top:0; width:100%}
+.mast-in {border-bottom:1px solid #ffffff50; padding:22px 0}
+.brand {text-transform:uppercase; font-size:1.58rem; letter-spacing:0}
+.summit {width:43px; color:var(--accent)}
+#menu {font-weight:550}
+.contact-nav {border:1px solid #ffffffb0; background:#0f201f28; color:white}
+.contact-nav:hover {background:#10201e98; box-shadow:none}
+.ridge {isolation:isolate; position:relative; display:grid; overflow:hidden}
+.ridge picture,.ridge picture::after,.ridge picture img {position:absolute; inset:0; height:100%; width:100%; object-fit:cover}
+.ridge picture {z-index:-1}
+.ridge picture::after {content:""; background:linear-gradient(to bottom,#0b191d88,transparent 35%,transparent 55%,#0b1718ac),linear-gradient(90deg,rgba(6,23,24,.82),rgba(8,28,30,.4) 48%,transparent 82%)}
+.ridge-in {display:flex; flex-direction:column; min-height:clamp(665px,89svh,940px); padding:136px 0 48px; gap:22px}
+.ridge-title {margin-block:auto; max-width:100%}
+.place,.kind {display:inline-flex; align-items:center; gap:10px; letter-spacing:.12em; font-weight:700; font-size:.84rem; text-transform:uppercase}
+.place {text-shadow:0 1px 5px #0f201f}
+.place .icon {width:19px; height:19px}
+.ridge h1 {font-size:clamp(5rem,11.9vw,11.5rem); margin:14px 0 26px -.02em; line-height:.95}
+.ridge p {max-width:45ch; color:#fff; font-size:clamp(1.16rem,1.6vw,1.41rem); line-height:1.52; letter-spacing:-.016em; text-shadow:0 1px 5px #0f201f90}
+.ridge-bottom {display:flex; align-items:center; justify-content:space-between; gap:18px}
+.ridge-bottom>span {font-size:.88rem; font-weight:600; text-align:right; text-shadow:0 2px 6px #000b}
+.ridge-bottom small {display:block; font-size:.75rem; font-weight:500; color:#f1f3f1}
+.ridge .btn {gap:24px; padding:18px 24px}
+.stories {padding-block:calc(var(--gap) * .74) var(--gap)}
+.story {display:grid; grid-template-columns:1.13fr 1fr; align-items:center; margin-top:52px; gap:7%}
+.story:nth-of-type(even) {grid-template-columns:1fr 1.13fr}
+.story:nth-of-type(even) .art {order:1}
+.story .art {aspect-ratio:1.5}
+.story h3 {font-family:var(--heading); font-size:clamp(2.4rem,4vw,3.8rem); font-weight:800; margin:14px 0 18px}
+.story p {max-width:46ch; margin-bottom:18px}
+.art-kudy {background:#335647}
+.art-kudy .compass {width:93%; inset:6% 1% auto auto; transform:rotate(-5deg)}
+.story .stats {display:none}
+.story .square {filter:brightness(.85)}
+.story .phones {bottom:-14%}
+.story .ctulogo {top:36%; left:9%}
+.sport {background:#f8bc60; --ink:#11201e; --accent:#11201e; --muted:#28372a; color:var(--ink)}
+.sport a:hover {text-decoration:underline}
+.sport .wrap {padding-block:calc(var(--gap)*.75)}
+.about figure {width:88%; justify-self:center}
+.about figure img {border-radius:50% 50% 8px 8px}
+.events {border-left:1px solid var(--line); padding-left:28px}
+.events article {position:relative}
+.events article::before {content:""; width:9px; height:9px; background:var(--accent); border-radius:100%; position:absolute; left:-33px; top:36px}
+.events article:first-child::before {top:14px}
+footer {background:#081816}
+.mail {color:var(--accent)}
+@media(max-width:860px) {
+  .mast-in {padding-block:14px}
+  .brand {font-size:1.35rem}
+  .summit {width:36px}
+  .ridge-in {min-height:clamp(620px,84svh,770px)}
+  .ridge h1 {font-size:15vw}
+  .story,.story:nth-of-type(even) {grid-template-columns:1fr 1fr; gap:5%}
+  .story .art {aspect-ratio:1.06}
+  .story .compass {top:20%}
+  .story .phones {width:76%; right:0; bottom:-22%}
+  .story .ctulogo {top:10%; left:5%}
+}
+@media(max-width:640px) {
+  .ridge-in {min-height:clamp(630px,91svh,840px); padding:120px 0 62px}
+  .ridge-title {margin-top:auto; margin-bottom:9px}
+  .ridge picture img {object-position:44% center}
+  .ridge picture::after {background:linear-gradient(180deg,#121e25c9,transparent 23%,#091d21b8 50%,#0a1a1bdb),linear-gradient(90deg,#0817196b,transparent 85%)}
+  .ridge h1 {font-size:clamp(5.2rem,24.5vw,8rem); line-height:.88; max-width:6ch; margin:14px 0 22px}
+  .ridge p {font-size:1.065rem; line-height:1.5}
+  .ridge .btn {padding:14px 18px; gap:12px; font-size:.87rem}
+  .ridge-bottom>span {font-size:.72rem}
+  .ridge-bottom small {font-size:.65rem}
+  .place,.kind {font-size:.76rem}
+  .story,.story:nth-of-type(even) {grid-template-columns:1fr; gap:22px; margin-top:34px}
+  .story:nth-of-type(even) .art {order:0}
+  .story .art {aspect-ratio:1.6}
+  .story .compass {top:6%}
+  .story .phones {width:56%; right:8%; bottom:-10%}
+  .story .ctulogo {top:33%; left:8%}
+  .story h3 {margin:9px 0 14px}
+  .story p {margin-bottom:8px}
+  .about figure {margin-inline:0; justify-self:start}
+  .about figure img {aspect-ratio:1}
+  .events {padding-left:19px}
+  .events article::before {left:-24px; top:28px}
+}
+@media(max-width:365px) {.ridge-bottom {gap:8px}.ridge .btn {padding:13px}.ridge-bottom>span {font-size:.685rem}}
