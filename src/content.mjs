@@ -4,11 +4,6 @@ export const linkedIn = 'https://www.linkedin.com/in/tobias-otta-cz'
 export const athletics = 'https://online.atletika.cz/vysledky-atleta/2026/10000193803'
 export const oris = 'https://oris.ceskyorientak.cz/Osoba?id=45118'
 
-export const themes = [
-  { id: 'podpis', dir: '', label: 'Podpis', color: '#ffffff', fonts: ['manrope'] },
-  { id: 'hrebeny', dir: 'hrebeny/', label: 'Hřebeny', color: '#112521', fonts: ['dm-sans', 'barlow-condensed'] },
-]
-
 export const projects = {
   kudy: {
     slug: 'kudy-jsem-mel-bezet',

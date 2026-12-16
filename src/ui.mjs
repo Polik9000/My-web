@@ -1,4 +1,4 @@
-import { themes, projects, smaller, experiences, results, email, github, linkedIn, oris, athletics } from './content.mjs'
+import { projects, smaller, experiences, results, email, github, linkedIn, oris, athletics } from './content.mjs'
 
 const paths = {
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
@@ -15,35 +15,14 @@ export const icon = key => `<svg aria-hidden="true" class="icon" viewBox="0 0 24
 export const link = (href, label, name = 'out', style = 'text-link') =>
   `<a class="${style}" href="${href}">${label}${icon(name)}</a>`
 
-function selector({theme, key, base}) {
-  const path = key ? projects[key].slug+'/' : ''
-  return `<nav id="choices" class="selector" aria-label="Přepnout návrh webu">
-    ${themes.map((other, i) => {
-      const letter = 'AB'[i]
-      return `<a href="${base}${other.dir}${path}" ${theme === other ? 'aria-current="page"' : ''}
-        aria-label="${letter} · ${other.label}" title="${other.label}">${letter}</a>`
-    }).join('')}
-  </nav>`
-}
-
-const marks = {
-  podpis: `<svg class="inkmark" aria-hidden="true" viewBox="0 0 68 45" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 14Q20 5 43 5M27 8Q16 23 14 39M25 29C38 13 35 40 26 34C17 28 44 14 57 16Q70 19 48 27Q37 31 39 36Q43 40 65 29"/>
-  </svg>`,
-  hrebeny: `<svg class="summit" aria-hidden="true" viewBox="0 0 54 34" fill="currentColor"><path d="M1 31 22 2h7L8 31Zm12 0L32 5l20 26h-9L32 16 21 31Zm13 0 6-9 6 9Z"/></svg>`,
-}
-export function nav(ctx) {
-  const { theme, home, key } = ctx
-  const trail = theme.id === 'hrebeny'
-  const items = [['projekty', 'Projekty'], ['o-mne', 'O mně'], ['zkusenosti', 'Zkušenosti'], ['sport','Sport'], ['experimenty','Experimenty']]
-  const order = trail ? [0,3,1,2,4] : [0,1,2,3,4]
+export function nav({ home, key }) {
+  const items = [['projekty', 'Projekty'], ['sport', 'Sport'], ['o-mne', 'O mně'], ['zkusenosti', 'Zkušenosti'], ['experimenty', 'Experimenty']]
   return `<header class="mast"><div class="wrap mast-in">
-    <a class="brand" href="${key ? home : '#top'}" aria-label="Tobiáš Otta – úvod">${marks[theme.id]}<span>Tobiáš Otta</span></a>
-    ${selector(ctx)}
+    <a class="brand" href="${key ? home : '#top'}" aria-label="Tobiáš Otta – úvod">Tobiáš Otta</a>
     <button class="toggle" type="button" aria-controls="menu" aria-expanded="false" hidden><span>Menu</span>${icon('menu')}${icon('close')}</button>
     <nav id="menu" aria-label="Hlavní navigace">
-      ${order.map(i=>`<a href="${home}#${items[i][0]}">${items[i][1]}</a>`).join('')}
-      ${link('#kontakt',trail ? 'Kontakt' : 'Napsat mi','out','contact-nav')}
+      ${items.map(([id,label])=>`<a href="${home}#${id}">${label}</a>`).join('')}
+      ${link('#kontakt','Kontakt','out','contact-nav')}
     </nav>
   </div></header>`
 }
@@ -52,7 +31,7 @@ export function cover(ctx, key, high = false) {
   const {img} = ctx
   const decor = (name,cls) => img(name, '', cls, high)
   const contents = {
-    kudy: () => `${decor('buzola','compass')}${decor('ztraty','stats')}`,
+    kudy: () => `${decor('buzola','compass')}${ctx.key ? decor('ztraty','stats') : ''}`,
     ctu: () => `${decor('namesti','square') }${decor('ctu','ctulogo')}<div class="phones">${decor('mapa','phone2')}${decor('seznamka','phone1')}</div>`,
     nebe: () => `${decor('nebe','seal')}${decor('trasa','line-map')}${decor('profil','slope')}`,
     atlas: () => `${decor('atlas','atlas-shot')}`,
@@ -60,20 +39,12 @@ export function cover(ctx, key, high = false) {
   return `<div class="art art-${key}" aria-hidden="true">${contents[key]()}</div>`
 }
 
-export function workLink(ctx,key) {
-  const p = projects[key]
-  return `<a class="work ${key}" href="${ctx.home}${p.slug}/">
-    ${cover(ctx,key)}
-    <div class="work-bottom"><div><h3>${p.title}</h3><span>${p.kind}</span></div><i class="round">${icon('arrow')}</i></div>
-  </a>`
-}
-export function bio(ctx) {
-  const { img, theme } = ctx
-  const a = theme.id === 'podpis'
+export function bio({ img }) {
   return `<section class="about block wrap" id="o-mne">
-    <figure>${a ? img('kapitola','Tým dobrovolníků Čtu ve městě v knihkupectví Kapitola.') : img('tobias','Tobiáš Otta před regálem s knihami.')}
-    <figcaption>${a ? 'Tým Čtu ve městě v knihkupectví Kapitola' : 'Tobiáš Otta · Čtu ve městě'}</figcaption></figure>
-    <div><h2>O mně</h2>
+    <h2>O mně</h2>
+    <figure>${img('tobias','Tobiáš Otta před regálem s knihami.')}
+    <figcaption>Tobiáš Otta · Čtu ve městě</figcaption></figure>
+    <div>
       <p class="lead">Studuju na Gymnáziu Petra Bezruče ve Frýdku-Místku. Když zrovna neběhám s mapou, rád čtu a hraju ve studentské kapele.</p>
       <p>Nejradši zkouším věci, které pak sám používám. Třeba když jsem chtěl o přestávce zjistit, do které učebny mám jít, udělal jsem si rozvrh přímo na hodinky.</p>
       <h3>Jak pracuju s AI</h3>
@@ -89,7 +60,7 @@ export function experience() {
     </article>`).join('')}</div></section>`
 }
 
-export function sport(ctx) {
+export function sport() {
   return `<section class="sport" id="sport"><div class="block wrap">
     <div class="sport-left"><h2>Sport</h2>
     <p>Od dětství běhám orienťák za SKOB Frýdek-Místek. Na jaře 2025 jsem začal i s atletikou. Na dráze vím, kudy poběžím. V lese si cestu vybírám sám.</p>
@@ -119,8 +90,7 @@ export function experiments(ctx) {
     </section>`
 }
 
-export function footer(ctx) {
-  const {theme} = ctx
+export function footer() {
   return `<footer id="kontakt"><div class="wrap">
     <div class="talk"><h2>Napište mi</h2>
       <p>Máte nápad na spolupráci nebo jste zkusili některou z aplikací? Rád si přečtu, co vás napadlo.</p>
@@ -128,8 +98,8 @@ export function footer(ctx) {
     </div>
     <div class="footline"><span>© Tobiáš Otta</span><div class="links">${link(github,'GitHub')}${link(linkedIn,'LinkedIn')}</div>${link('#top','Nahoru','up')}</div>
     <details class="credits"><summary>Fotografie a podklady</summary>
-      <p>Portrét a snímek týmu z <a href="https://www.ctuvemeste.cz/kdo-jsme/">medailonku dobrovolníků</a>. Fotografie festivalu © Jiří Bartek, 2026. Logo a snímky aplikace poskytuje <a href="https://www.ctuvemeste.cz/pro-media/">Čtu ve městě</a>.</p>
-      ${theme.id==='hrebeny'?`<p><a href="https://commons.wikimedia.org/wiki/File:Rann%C3%AD_Beskydy.jpg">Ranní Beskydy</a> © Rostislav Souček, 2023. Zmenšení, ořez a ztmavení. Snímek včetně úprav pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>`:''}
+      <p>Portrét z <a href="https://www.ctuvemeste.cz/kdo-jsme/">medailonku dobrovolníků</a>. Fotografie festivalu © Jiří Bartek, 2026. Logo a snímky aplikace poskytuje <a href="https://www.ctuvemeste.cz/pro-media/">Čtu ve městě</a>.</p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:Rann%C3%AD_Beskydy.jpg">Ranní Beskydy</a> © Rostislav Souček, 2023. Zmenšení, ořez a ztmavení. Snímek včetně úprav pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
       <p>Ilustrace mapy s buzolou vznikla s pomocí AI. Trasa a výškový profil vycházejí z podkladů <a href="https://nebepekloraj.eu/trasa.html">Nebe Peklo Ráj</a>. Ukázky programů pocházejí z <a href="${projects.kudy.links[0][1]}">Microsoft Store</a> a <a href="${github}">mých repozitářů</a>.</p>
     </details>
   </div></footer>`

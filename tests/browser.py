@@ -7,7 +7,6 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-variants = ("", "hrebeny/")
 stories = ("", "kudy-jsem-mel-bezet/", "ctu-ve-meste/", "nebe-peklo-raj/", "world-through-their-eyes/")
 errors = []
 
@@ -30,14 +29,14 @@ def check_layout(page, route, width, scripts=True):
     if scripts:
         page.wait_for_function("document.querySelector('.toggle').hidden === (innerWidth > 860)")
     overflow = page.evaluate("""() => {
-      const bad = Array.from(document.querySelectorAll('p,h1,h2,h3,.mast-in,.events,#choices,.math,.links,.mail,#menu,.plot,summary,.races a'))
+      const bad = Array.from(document.querySelectorAll('p,h1,h2,h3,.mast-in,.events,.math,.links,.mail,#menu,.plot,summary,.races a'))
         .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 2)
         .map(el => [el.className || el.localName, el.scrollWidth - el.clientWidth]);
       if(document.documentElement.scrollWidth>innerWidth) bad.push(['document',document.documentElement.scrollWidth-innerWidth]);
       const brand = document.querySelector('.brand').getBoundingClientRect();
-      const picker = document.querySelector('#choices').getBoundingClientRect();
-      if (picker.width && brand.right > picker.left && picker.top < brand.bottom && picker.bottom > brand.top)
-        bad.push(['switcher overlaps name', brand.right - picker.left]);
+      const nav = document.querySelector(innerWidth <= 860 ? '.toggle' : '#menu').getBoundingClientRect();
+      if (nav.width && brand.right > nav.left && nav.top < brand.bottom)
+        bad.push(['menu overlaps name', brand.right - nav.left]);
       return bad;
     }""")
     if overflow:
@@ -54,13 +53,8 @@ def check_axe(page, route, width):
         errors.append((route, width, findings))
 
 
-def exercise(page, route, index):
-    visit(page, route, 390, 844)
-    assert page.locator("#choices a").all_text_contents() == ["A", "B"]
-    assert page.locator("#choices [aria-current]").inner_text() == "AB"[index]
-    assert page.locator("#choices").is_visible()
-    box = page.locator('#choices').bounding_box()
-    assert box['x'] >= 0 and box['x']+box['width'] <= 390
+def exercise(page):
+    visit(page, '', 390, 844)
     page.locator(".toggle").click()
     assert page.locator("#menu").is_visible()
     page.keyboard.press("Escape")
@@ -70,9 +64,7 @@ def exercise(page, route, index):
     assert page.url.endswith("#sport")
     assert page.locator("#menu").is_hidden()
     assert page.locator('.sport').bounding_box()['y'] < 100
-    page.locator('#choices a').nth(1-index).click()
-    page.wait_for_url(base + variants[1-index] + '#sport')
-    visit(page, route, 1280)
+    visit(page, '', 1280)
     for n, result in [(1, '0 kroků'), (2,'1 krok'), (6,'8 kroků'), (27,'111 kroků'),(9999,'91 kroků')]:
         page.fill('#seed',str(n))
         page.locator('#sequence button').click()
@@ -84,21 +76,28 @@ def exercise(page, route, index):
         item.click()
         assert item.locator('..').get_attribute('open') is not None
         item.click()
-    visit(page, route + stories[1], 390)
-    page.locator("#choices a").nth(1-index).click()
-    page.wait_for_url(base + variants[1-index] + stories[1])
-    page.locator('.next').click()
-    page.wait_for_url(base + variants[1-index] + stories[2])
-    visit(page, route, 360)
+    visit(page, '', 360)
     for project in stories[1:]:
         assert page.locator(f'main a[href="{project}"]').first.is_visible()
-    if not route:
-        # Keep the portrait alongside the name on a phone.
-        portrait = page.locator('.portrait').bounding_box()
-        title = page.locator('.hello h1').bounding_box()
-        assert portrait['x'] >= title['x'] + title['width'] - 1
-        assert portrait['y'] < title['y'] + title['height']
-        assert page.locator('.work .art').first.bounding_box()['y'] < 680
+    assert page.locator('.ridge img').get_attribute('src').endswith('beskydy.webp')
+    assert page.locator('img[src$="tobias.jpg"]').count() == 1
+    assert page.locator('#o-mne img').get_attribute('src').endswith('tobias.jpg')
+    page.locator('.story a').first.click()
+    page.wait_for_url(base + stories[1])
+    page.locator('.next').click()
+    page.wait_for_url(base + stories[2])
+    page.locator('.brand').click()
+    page.wait_for_url(base)
+    page.locator('.brand').click()
+    page.wait_for_url(base + '#top')
+
+
+def redirects(page, scripts=True):
+    for path in stories:
+        suffix = '?via=link#kontakt' if scripts else ''
+        page.goto(base + 'hrebeny/' + path + suffix, wait_until='commit')
+        page.wait_for_url(base + path + suffix)
+        assert page.locator('#kontakt').is_visible()
 
 
 if __name__ == '__main__':
@@ -112,25 +111,26 @@ if __name__ == '__main__':
         page.set_default_timeout(4000)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append((r.status,r.url)) if r.status >= 400 else None)
-        for i, variant in enumerate(variants):
-            for case in stories:
-                path = variant + case
-                visit(page, path, 1440)
-                for w in [1440,1280,1200,1199,1024,900,861,860,768,681,680,601,600,430,390,360,320]:
-                    check_layout(page, path, w)
-                    if os.getenv('AXE_JS') and w in [1440,390]:
-                        check_axe(page, path, w)
-            print(variant or 'root', 'layout done', len(errors), flush=True)
-            exercise(page, variant, i)
+        for path in stories:
+            visit(page, path, 1440)
+            assert page.locator('.brand').text_content() == 'Tobiáš Otta'
+            assert page.locator('.brand > *, #choices').count() == 0
+            for w in [1440,1280,1200,1199,1024,900,861,860,768,681,680,641,640,601,600,430,390,360,320]:
+                check_layout(page, path, w)
+                if os.getenv('AXE_JS') and w in [1440,390]:
+                    check_axe(page, path, w)
+        print('Layouts done', len(errors), flush=True)
+        exercise(page)
+        redirects(page)
         print("Interactions done",flush=True)
         page.close()
         page = browser.new_page(java_script_enabled=False)
-        for variant in variants:
-            visit(page, variant, 360)
-            for path in stories[1:]:
-                assert any(a.is_visible() for a in page.locator(f'a[href="{path}"]').all())
-            assert page.locator('#menu').is_visible()
-            check_layout(page, variant, 360, scripts=False)
+        visit(page, '', 360)
+        for path in stories[1:]:
+            assert any(a.is_visible() for a in page.locator(f'a[href="{path}"]').all())
+        assert page.locator('#menu').is_visible()
+        check_layout(page, '', 360, scripts=False)
+        redirects(page, scripts=False)
         print("No-script tests done",flush=True)
         browser.close()
     server.shutdown()

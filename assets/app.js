@@ -27,16 +27,6 @@ get('.mast').addEventListener('focusout', event => {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false)
 })
 
-const choices = get('#choices')
-function carrySection() {
-  const section = document.getElementById(location.hash.slice(1))
-  choices.querySelectorAll('a').forEach(a => {
-    a.hash = section?.matches('section, footer') ? section.id : ''
-  })
-}
-carrySection()
-window.addEventListener('hashchange', carrySection)
-
 const form = get('#sequence')
 if (form) {
   const chart = get('#chart')

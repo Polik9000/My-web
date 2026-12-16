@@ -1,11 +1,8 @@
 # Tobiáš Otta
 
-České osobní portfolio. Na GitHub Pages jsou dva návrhy. Výchozí je zatím Podpis. Každý obsahuje úvodní stránku a čtyři případové studie. Na mobilu se mezi návrhy přepíná přímo v záhlaví. Obě verze i jejich odkazy fungují bez JavaScriptu.
+[Osobní web na GitHub Pages](https://polik9000.github.io/My-web/) obsahuje úvodní stránku a čtyři příběhy projektů. Úvod otevírá výhled z Lysé hory. V záhlaví slouží jako odkaz na úvod samotné jméno. Původní portrét je pouze v části O mně.
 
-| Návrh | Adresa na Pages | Vizuální princip |
-| --- | --- | --- |
-| A · Podpis | [Úvod](https://polik9000.github.io/My-web/) | Modrý podpis, černobílý portrét v knihkupectví a barevné ukázky práce. |
-| B · Hřebeny | [Úvod](https://polik9000.github.io/My-web/hrebeny/) | Výhled z Lysé hory v úvodu i pod sportovními výsledky. Zlaté odkazy na tmavém pozadí. |
+Odkazy na dřívější náhled `/hrebeny/` a jeho projekty vedou na odpovídající stránky v kořeni webu. Přesměrování zachovává s JavaScriptem i parametry a odkaz na sekci. Bez skriptů funguje přesměrování pomocí HTML i běžný odkaz.
 
 ## Spuštění
 
@@ -22,13 +19,11 @@ Otevři [místní web](http://127.0.0.1:8000/). Po každé změně spusť sestav
 ## Kde co upravit
 
 - `src/content.mjs` obsahuje projekty, odkazy, zkušenosti a sportovní výsledky.
-- `src/layouts.mjs` tvoří individuální sestavy úvodních stránek. `src/ui.mjs` obsahuje společné části a `src/study.mjs` detail projektu.
-- `src/base.css` definuje společné prvky. Každý směr má vlastní soubor CSS, písmo, paletu a kompozici. Při načtení se stahuje jen jeden sestavený styl.
-- `assets/app.js` přidává mobilní menu, zachování odkazu na sekci při přepnutí návrhu a experiment s běžnou Collatzovou posloupností. Pro vstupy od 1 do 9 999 počítá až po první jedničku.
+- `src/layouts.mjs` určuje rozložení úvodní stránky. `src/ui.mjs` obsahuje společné části a `src/study.mjs` detail projektu.
+- `src/base.css` definuje společné prvky. V `src/hrebeny.css` jsou styly úvodu, jednotlivých sekcí a navigace. Při načtení se stahuje jen jeden sestavený styl.
+- `assets/app.js` přidává mobilní menu a experiment s běžnou Collatzovou posloupností. Pro vstupy od 1 do 9 999 počítá až po první jedničku.
 - `assets/img` obsahuje podklady a náhledy pro sdílení. `assets/fonts` obsahuje sady Latin a Latin Extended i originální licence.
 - [Zdroje a autorství](ZDROJE.md) uvádí původ údajů i obrazových materiálů.
-
-Po výběru návrhu bude potřeba přesunout vybraný směr do kořene, odstranit dočasnou navigaci i ostatní styly, zjednodušit generování a upravit testy. Dosud sdílené cesty lze zachovat krátkými přesměrováními.
 
 ## Kontrola v prohlížeči
 
@@ -40,10 +35,10 @@ python3 -m playwright install chromium
 python3 tests/browser.py
 ```
 
-Testy ověřují všech deset stránek od 320 po 1 440 px, navigaci mezi návrhy a studiemi, mobilní menu, klávesnici, výpočty a dostupnost projektů bez skriptů. Aktualizaci šesti náhledů pro sdílení spustíš příkazem `python3 tests/previews.py`. Poté zopakuj sestavení.
+Testy ověřují všech pět stránek od 320 po 1 440 px, přesměrování původních odkazů, navigaci mezi projekty, mobilní menu, klávesnici, výpočty a dostupnost projektů bez skriptů. Aktualizaci pěti náhledů pro sdílení spustíš příkazem `python3 tests/previews.py`. Poté zopakuj sestavení.
 
 ## GitHub Pages a vlastní doména
 
 Při zápisu na `main` a při ručním spuštění Actions připraví Pages, sestaví web, zkontrolují stránky a nahrají výsledek. Zdrojem Pages zůstává GitHub Actions. Proměnná `SITE_URL` vychází z výstupu `base_url` kroku `actions/configure-pages`. Adresa v mapě webu, kanonických odkazech, JSON-LD i náhledech pro sdílení se tak přizpůsobí nastavené doméně. Lokální výchozí adresa je `https://tobiasotta.cz/`.
 
-Pro přechod na `tobiasotta.cz` musí být doména aktivní u registrátora a přiřazená tomuto webu v nastavení Pages. Postup je v [dokumentaci GitHubu](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Po úpravě DNS a aktivaci HTTPS je potřeba nasadit web znovu. Alternativní návrhy mají během výběru `noindex,follow` a odkazují na kanonickou variantu téže stránky.
+Pro přechod na `tobiasotta.cz` musí být doména aktivní u registrátora a přiřazená tomuto webu v nastavení Pages. Postup je v [dokumentaci GitHubu](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Po úpravě DNS a aktivaci HTTPS je potřeba nasadit web znovu.

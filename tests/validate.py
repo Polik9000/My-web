@@ -53,13 +53,20 @@ class Check(HTMLParser):
 
 
 pages = {}
+redirects = {}
 for path in ROOT.rglob('*.html'):
     check = Check(path)
     check.feed(path.read_text(encoding="utf-8"))
     check.close()
+    if path.relative_to(ROOT).parts[0] == 'hrebeny':
+        assert check.metadata.get('robots') == 'noindex,follow'
+        redirects[path] = check
+        continue
     assert all(check.seen.get(k) == 1 for k in ('h1', 'title', 'main', 'footer')), path
-    assert {'main', 'top', 'kontakt', 'menu', 'choices'} <= check.ids
-    assert check.canonical.startswith('https://')
+    assert {'main', 'top', 'kontakt', 'menu'} <= check.ids
+    assert 'choices' not in check.ids
+    assert 'robots' not in check.metadata
+    assert check.canonical.startswith('https://') and check.canonical == check.metadata['og:url']
     assert all(check.metadata.get(k) for k in ('description','og:image','og:url','og:title','og:description','twitter:card'))
     image = check.metadata['og:image']
     assert image.startswith('https://') and (ROOT / 'assets/img' / image.rsplit('/',1)[1]).is_file(), image
@@ -67,11 +74,19 @@ for path in ROOT.rglob('*.html'):
 
 expected = {'index.html','kudy-jsem-mel-bezet/index.html','ctu-ve-meste/index.html',
             'nebe-peklo-raj/index.html','world-through-their-eyes/index.html'}
-assert {p.relative_to(ROOT).as_posix() for p in pages} == expected | {'hrebeny/' + p for p in expected}
-assert {p.name for p in (ROOT / 'assets').glob('*.css')} == {'podpis.css', 'hrebeny.css'}
-assert len(list((ROOT / 'assets/img').glob('*-share.jpg'))) == 6
+assert {p.relative_to(ROOT).as_posix() for p in pages} == expected
+assert {p.relative_to(ROOT).as_posix() for p in redirects} == {'hrebeny/' + p for p in expected}
+for path, page in redirects.items():
+    destination = ROOT / path.relative_to(ROOT / 'hrebeny')
+    assert page.canonical == pages[destination].canonical
+    assert page.seen.get('a') == 1 and len(page.references) == 2
+    assert (path.parent / page.references[-1] / 'index.html').resolve() == destination
+assert {p.name for p in (ROOT / 'assets').glob('*.css')} == {'hrebeny.css'}
+assert len(list((ROOT / 'assets/img').glob('*-share.jpg'))) == 5
 for path, page in pages.items():
     for ref in page.references:
+        if ref == 'data:,':
+            continue
         url = urlparse(ref)
         if url.scheme:
             assert url.scheme in ('https', 'mailto'), ref
@@ -88,5 +103,6 @@ for css in ROOT.rglob('*.css'):
         assert (css.parent / match).is_file(), match
 for svg in ROOT.rglob('*.svg'):
     ET.parse(svg)
-assert len(ET.parse(ROOT / "sitemap.xml").getroot()) == 5
-print(f'{len(pages)} pages, internal destinations, local assets, SVG, sitemap and metadata OK')
+urls = {elem.text for elem in ET.parse(ROOT / 'sitemap.xml').iterfind('.//{*}loc')}
+assert len(urls) == 5 and urls == {p.canonical for p in pages.values()}
+print(f'{len(pages)} pages, {len(redirects)} redirects, internal destinations, local assets, SVG, sitemap and metadata OK')

@@ -1,12 +1,12 @@
 """Refresh the static Open Graph previews using the actual project layouts."""
 import os
 from playwright.sync_api import sync_playwright
-from browser import root, variants, stories, Quiet, ThreadingHTTPServer, Thread, partial
+from browser import root, stories, Quiet, ThreadingHTTPServer, Thread, partial
 
 styles = """
-  .selector,.toggle,#menu,.back,.study-body,.study-head .links,.study-head .lead,.next,footer,
-  .hello .links,.ridge .btn{display:none!important}
-  .hello,.ridge .wrap {min-height:630px; padding-block:0}
+  .toggle,#menu,.back,.study-body,.study-head .links,.study-head .lead,.next,footer,
+  .ridge .btn{display:none!important}
+  .ridge .wrap {min-height:630px; padding-block:0}
   .mast {display:none}
   .case .mast {position:absolute; display:block; top:25px; width:100%}
   .study {padding:0}
@@ -22,7 +22,7 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
         page = browser.new_page(viewport={'width':1200,'height':630},reduced_motion="reduce")
-        for path, key in zip((*variants,*stories[1:]), ['podpis','hrebeny','kudy','ctu','nebe','atlas']):
+        for path, key in zip(stories, ['hrebeny','kudy','ctu','nebe','atlas']):
             print(key,flush=True)
             page.goto(f'http://127.0.0.1:{server.server_port}/{path}')
             page.add_style_tag(content=styles)
