@@ -65,7 +65,6 @@ footer {background:#081816}
   .about {grid-template-columns:1fr clamp(90px,27vw,140px); column-gap:16px}
   .about h2 {align-self:center}
   .about figure {grid-area:1/2}
-  .about figcaption {display:none}
   .about>div {grid-column:1/-1}
   .ridge-in {min-height:clamp(620px,84svh,770px)}
   .ridge h1 {font-size:15vw}

@@ -10,7 +10,7 @@ import { homePage } from './src/layouts.mjs'
 const dist = new URL('./_site/', import.meta.url)
 const site = (process.env.SITE_URL || 'https://tobiasotta.cz').replace(/\/+$/, '') + '/'
 const dimensions = {
-  'tobias.jpg':[800,800], 'namesti.webp':[1480,874],
+  'tobias.webp':[720,1282], 'namesti.webp':[1480,874],
   'ztraty.webp':[1480,771], 'tereny.webp':[1480,786], 'buzola.webp':[1100,733],
   'mapa.webp':[300,617], 'seznamka.webp':[300,617], 'ctu.png':[550,569],
   'nebe.svg':[120,120], 'profil.svg':[1000,260], 'trasa.svg':[1000,494],
@@ -55,7 +55,7 @@ function page(lang, key) {
   const share = `${site}assets/img/${key||'hrebeny'}${t('', '-en')}-share.jpg`
   const url = site + path
   const json = {'@context':'https://schema.org','@type':'ProfilePage',url,inLanguage:lang,mainEntity:{
-    '@type':'Person','@id':site+'#tobias-otta',name:'Tobiáš Otta',url:site,image:site+'assets/img/tobias.jpg',sameAs:[github,linkedIn]}}
+    '@type':'Person','@id':site+'#tobias-otta',name:'Tobiáš Otta',url:site,image:site+'assets/img/tobias.webp',sameAs:[github,linkedIn]}}
   const html = `<!doctype html>
 <html lang="${lang}">
 <head>

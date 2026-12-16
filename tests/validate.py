@@ -76,6 +76,7 @@ class Check(HTMLParser):
             profile = json.loads(data)
             assert profile['inLanguage'] == self.lang and profile['url'] == self.canonical
             assert profile['mainEntity']['name'] == 'Tobiáš Otta'
+            assert profile['mainEntity']['image'] == SITE + 'assets/img/tobias.webp'
 
 
 previews = set()

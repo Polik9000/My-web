@@ -93,8 +93,14 @@ def exercise(page, prefix):
     for project in stories[1:]:
         assert page.locator(f'main a[href="{project}"]').first.is_visible()
     assert page.locator('.ridge img').get_attribute('src').endswith('beskydy.webp')
-    assert page.locator('img[src$="tobias.jpg"]').count() == 1
-    assert page.locator('#o-mne img').get_attribute('src').endswith('tobias.jpg')
+    assert page.locator('img[src$="tobias.webp"]').count() == 1
+    portrait = page.locator('#o-mne img')
+    assert portrait.get_attribute('src').endswith('tobias.webp')
+    portrait.scroll_into_view_if_needed()
+    portrait.evaluate('img => img.decode()')
+    assert portrait.evaluate('img => img.naturalWidth === 720 && img.naturalHeight === 1282')
+    frame = page.locator('#o-mne figure').bounding_box()
+    assert frame['width'] > 0 and abs(frame['width'] - frame['height']) < 1
     page.locator('.story a').first.click()
     page.wait_for_url(base + prefix + stories[1])
     page.locator('.next').click()

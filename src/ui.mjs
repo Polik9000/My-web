@@ -54,8 +54,7 @@ export function cover(ctx, key, high = false) {
 export function bio({ img, t }) {
   return `<section class="about block wrap" id="o-mne">
     <h2>${t('O mně','About me')}</h2>
-    <figure>${img('tobias',t('Tobiáš Otta před regálem s knihami.','Tobiáš Otta in front of a bookshelf.'))}
-    <figcaption>Tobiáš Otta · Čtu ve městě</figcaption></figure>
+    <figure>${img('tobias',t('Tobiáš Otta před regálem s knihami.','Tobiáš Otta in front of a bookshelf.'))}</figure>
     <div>
       <p class="lead">${t('Studuju na Gymnáziu Petra Bezruče ve Frýdku-Místku. Když zrovna neběhám s mapou, rád čtu a hraju ve studentské kapele.',
         'I study at Gymnázium Petra Bezruče in Frýdek-Místek. When I’m not out running with a map, I like to read and play in a student band.')}</p>
@@ -126,7 +125,7 @@ export function footer({ t }) {
     </div>
     <div class="footline"><span>© Tobiáš Otta</span><div class="links">${link(github,'GitHub')}${link(linkedIn,'LinkedIn')}</div>${link('#top',t('Nahoru','Back to top'),'up')}</div>
     <details class="credits"><summary>${t('Fotografie a podklady','Photos and credits')}</summary>
-      <p>${t('Portrét z','Portrait from the')} <a href="https://www.ctuvemeste.cz/kdo-jsme/">${t('medailonku dobrovolníků','volunteer profiles')}</a>. ${t('Fotografie festivalu','Festival photo')} © Jiří Bartek, 2026. ${t('Logo a snímky aplikace poskytuje','Logo and app screenshots from')} <a href="https://www.ctuvemeste.cz/pro-media/">Čtu ve městě</a>.</p>
+      <p>${t('Portrét z osobního archivu Tobiáše Otty. Fotografie festivalu','Portrait from Tobiáš Otta’s personal collection. Festival photo')} © Jiří Bartek, 2026. ${t('Logo a snímky aplikace poskytuje','Logo and app screenshots from')} <a href="https://www.ctuvemeste.cz/pro-media/">Čtu ve městě</a>.</p>
       <p><a href="https://commons.wikimedia.org/wiki/File:Rann%C3%AD_Beskydy.jpg">Ranní Beskydy</a> © Rostislav Souček, 2023. ${t('Zmenšení, ořez a ztmavení. Snímek včetně úprav pod licencí','Resized, cropped and darkened. Original and adapted photo licensed under')} <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
       <p>${t('Ilustrace mapy s buzolou vznikla s pomocí AI. Trasa a výškový profil vycházejí z podkladů','I used AI for the map and compass illustration. Route and elevation profile adapted from')} <a href="https://nebepekloraj.eu/trasa.html">Nebe Peklo Ráj</a>. ${t('Snímky aplikací pocházejí z','App screenshots from')} <a href="${routes.kudy[1][0]}">Microsoft Store</a>, <a href="${routes.atlas[1][0]}">World Through Their Eyes</a> ${t('a','and')} <a href="${github}">${t('mých repozitářů','my repositories')}</a>.</p>
     </details>

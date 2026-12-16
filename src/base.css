@@ -75,7 +75,9 @@ a:hover>.text-link .icon,.text-link:hover .icon,.next:hover .icon {transform:tra
 .kind,.when,.place {font-size:.9rem; font-weight:700; color:var(--accent)}
 /* Profile, experience and results */
 .about,.sport .wrap,.experience,.other,.math,.atlas-preview,.study-head {display:grid; grid-template-columns:1fr 1.24fr; align-items:center; gap:clamp(34px,6vw,96px)}
-.about figure img {width:100%; border-radius:var(--radius)}
+.about figure {position:relative; aspect-ratio:1; overflow:hidden; border-radius:var(--radius)}
+/* Frame the 500 × 500 region starting at (60, 235) in the original portrait. */
+.about figure img {position:absolute; width:144%; max-width:none; left:-12%; top:-47%}
 figcaption {font-size:.8rem; color:var(--muted); margin-top:12px; line-height:1.5}
 .about p,.sport p,.math p,.atlas-preview p,.study-head p,.prose p,.talk p {margin-block:18px}
 .about h3 {font-size:1.22rem; margin-top:28px}

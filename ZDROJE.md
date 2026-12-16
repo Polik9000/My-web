@@ -17,7 +17,7 @@ Revize 16. prosince 2026. České a anglické stránky vycházejí ze stejných 
 | --- | --- |
 | Hornická desítka, Frýdek-Místek, 7. 11. 2026, 40:07 | [Výsledek 10 km](https://online.atletika.cz/vysledky/86633/220#discid3430899) a [karta atleta ČAS](https://online.atletika.cz/vysledky-atleta/2026/10000193803). Karta atleta se při kontrole nenačetla spolehlivě. Oba časy vycházejí přímo z výsledkových listin. |
 | Nové přímé odkazy u dřívějších sportovních výsledků | [3 000 m v Třinci](https://online.atletika.cz/vysledky/88381/160#discid3271235), [Karlštejn, 18 km, MU18, PDF s. 1](https://results.onlinesystem.cz/upload/2026/3630/%C4%8CSOB%2018%20km.pdf?v=134204005266330000#page=1), [Bohemia 2025, konečné pořadí po pěti etapách, H16B, PDF s. 17](https://oris.ceskyorientak.cz/files/8711_096078dee20e9fcc6bc2d801d5714cbd.pdf#page=17). [Profil ORIS](https://oris.ceskyorientak.cz/Osoba?id=45118) má část informací za přihlášením. |
-| Studentská kapela a veřejný portrét | [Kdo jsme](https://www.ctuvemeste.cz/kdo-jsme/), medailonek Tobiáše. |
+| Studentská kapela | [Kdo jsme](https://www.ctuvemeste.cz/kdo-jsme/), medailonek Tobiáše. |
 | Festival v ulicích města a konkrétní podoba aplikace | [Čtu ve městě](https://ctuvemeste.cz/), [seznamka, deník a mapa](https://www.ctuvemeste.cz/aplikace/), [Google Play](https://play.google.com/store/apps/details?id=cz.ctuvemeste.app). Používáme veřejný název Knižní seznamka a deník. Rozsah osobního zapojení vychází z původního webu. |
 | Kudy jsem měl běžet, fungování modelu, místní uložení a jazyky | [Microsoft Store](https://apps.microsoft.com/detail/9NQ6JF6VB7FP), [verze pro Macy s Apple silicon](https://github.com/Polik9000/Kudy-jsem-mel-bezet/releases) a [veřejná dokumentace](https://github.com/Polik9000/Kudy-jsem-mel-bezet). Mezičas s minutovou ztrátou je příklad pro vysvětlení, nikoli výsledek konkrétního závodu. |
 | Nebe Peklo Ráj, dvě etapy, nepřerušované měření času, GPX a plán na květen 2027 | [Web výzvy](https://nebepekloraj.eu/), [trasa](https://nebepekloraj.eu/trasa.html) a [pravidla](https://nebepekloraj.eu/pravidla.html). Plán se může změnit. |
@@ -45,7 +45,7 @@ Další podklady poskytly [rozvrh pro Garmin](https://github.com/Polik9000/sol-g
 
 ## Fotografie a grafika
 
-- [Portrét](https://github.com/ctu-ve-meste/web/blob/fcfdf0c/src/content/dobrovolnici/foto/tobias.jpg) z veřejného medailonku festivalu je v části O mně.
+- Portrét v části O mně pochází z osobního archivu Tobiáše Otty. Čtvercový výřez z původní fotografie zajišťuje CSS.
 - [Čtu ve městě, materiály pro média](https://www.ctuvemeste.cz/pro-media/). Večerní náměstí Svobody fotografoval Jiří Bartek, 2026. Logo pochází z oficiálního balíčku. Oba snímky telefonu pocházejí ze [stránky aplikace](https://www.ctuvemeste.cz/aplikace/).
 - [Ranní Beskydy](https://commons.wikimedia.org/wiki/File:Rann%C3%AD_Beskydy.jpg), Rostislav Souček, 2023, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Obě zmenšené verze, jejich ořez i ztmavení pro web a náhled zůstávají pod touto licencí.
 - Grafy terénu a ztrát jsou české snímky přímo z Microsoft Store. Obrázek mapy a buzoly je samostatná ilustrace vytvořená pomocí AI. Neslouží k navigaci.
