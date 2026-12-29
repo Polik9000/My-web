@@ -1,4 +1,4 @@
-import { routes } from './links.mjs'
+import { routes, email } from './links.mjs'
 import { icon, link, bio, experience, sport, experiments, cover } from './ui.mjs'
 
 export function homePage(ctx) {
@@ -14,6 +14,12 @@ export function homePage(ctx) {
       <div class="ridge-bottom">${link('#projekty',t('Objevit projekty','See my projects'),'down','btn')}<span>${t('Výhled z Lysé hory','View from Lysá hora')} <small>${t('Foto','Photo by')} Rostislav Souček</small></span></div>
     </div>
   </div>
+  <section class="hire wrap" aria-labelledby="hire-title">
+    <h2 id="hire-title">${t('Hledám brigádu na DPP','Looking for a part-time job')}</h2>
+    <p>${t('Weby, grafika a správa obsahu, z domova nebo na Frýdecko-Místecku. Zhruba 5–8 hodin týdně.',
+      'Websites, graphics and content management, remotely or around Frýdek-Místek, about 5–8 hours a week (Czech DPP contract).')}</p>
+    ${link('mailto:'+email,t('Napište mi','Email me'),'out')}
+  </section>
   <section class="stories block wrap" id="projekty">
     <h2>${t('Moje projekty','My projects')}</h2>
     ${['kudy','ctu','nebe'].map(key=>{

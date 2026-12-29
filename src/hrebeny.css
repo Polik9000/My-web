@@ -138,3 +138,7 @@ footer {background:#081816}
   .bounds td,.bounds th {padding:9px 6px}
   .lab-preview .maths-art {order:1}
 }
+
+.hire {padding-block:2rem 0}
+.hire h2 {margin:0 0 .4rem;font-size:clamp(1.5rem,3vw,2rem)}
+.hire p {margin:0 0 .6rem;max-width:40rem}
